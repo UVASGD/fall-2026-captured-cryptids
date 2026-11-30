@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dvsohssc1b114"]
 
-[ext_resource type="Script" uid="uid://dewhevkf646e0" path="res://scenes/forest.gd" id="1_e0x3u"]
+[ext_resource type="Script" uid="uid://dewhevkf646e0" path="res://scripts/forest.gd" id="1_e0x3u"]
 [ext_resource type="Texture2D" uid="uid://b7pi0qqtbp4j6" path="res://assets/art/creatures/background/4_87.png" id="3_cu2fu"]
 [ext_resource type="PackedScene" uid="uid://dapvlr3gs0q5c" path="res://BookMenu/bookmenu.tscn" id="3_rcklr"]
+[ext_resource type="PackedScene" uid="uid://bb1ffoq5aofim" path="res://scenes/battery.tscn" id="4_6w704"]
 [ext_resource type="Script" uid="uid://dlcbh40cfvktj" path="res://scripts/journal.gd" id="5_j4pel"]
 [ext_resource type="PackedScene" uid="uid://1wc44a78b3f4" path="res://scenes/pause_menu.tscn" id="7_r1wi6"]
 [ext_resource type="AudioStream" uid="uid://dxm8x6yep3hk1" path="res://assets/SoundTracks/NormalSoundingCCLevel.wav" id="9_1qwms"]
@@ -24,11 +25,15 @@ script = ExtResource("1_e0x3u")
 
 [node name="MainCamera" parent="." unique_id=1470264754 node_paths=PackedStringArray("fade_rect", "main_background_node") instance=ExtResource("75_c8yhr")]
 limit_right = 478
-fade_rect = NodePath("../CanvasLayer/FadeRect")
+fade_rect = NodePath("../PauseBlurLayer/FadeRect")
 main_background_node = NodePath("../Main Background/Parallax2D2/BackgroundLayer")
 closeup_background_texture = ExtResource("3_cu2fu")
 
-[node name="Battery_Timer" type="Timer" parent="." unique_id=2108566317]
+[node name="Battery" type="CanvasLayer" parent="." unique_id=2009915699]
+layer = 10
+
+[node name="CameraBattery" parent="Battery" unique_id=1135874831 instance=ExtResource("4_6w704")]
+position = Vector2(18, 12)
 
 [node name="Journal" type="CanvasLayer" parent="." unique_id=426268938]
 layer = 20
@@ -57,10 +62,10 @@ grow_vertical = 2
 
 [node name="Pause Menu" parent="." unique_id=2065105479 instance=ExtResource("7_r1wi6")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1512334268]
+[node name="PauseBlurLayer" type="CanvasLayer" parent="." unique_id=1512334268]
 layer = 30
 
-[node name="FadeRect" type="ColorRect" parent="CanvasLayer" unique_id=1235957313]
+[node name="FadeRect" type="ColorRect" parent="PauseBlurLayer" unique_id=1235957313]
 modulate = Color(1, 1, 1, 0)
 clip_children = 2
 anchors_preset = 15

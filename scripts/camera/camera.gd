@@ -88,7 +88,6 @@ func _input(event: InputEvent) -> void:
 	var creature := _target_creature()
 	if creature == null:
 		return   # clicked empty space: no film used
-
-	GameManager.use_film()   # only reached when a creature is in frame
+	
 	creature._when_clicked()
 	get_viewport().set_input_as_handled()

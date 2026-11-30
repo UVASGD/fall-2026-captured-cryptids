@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dx44it4bpamo3"]
 
-[ext_resource type="Script" uid="uid://btqndg3016tow" path="res://scenes/camera_frame.gd" id="1_0cfc6"]
+[ext_resource type="Script" uid="uid://btqndg3016tow" path="res://scripts/camera/camera_frame.gd" id="1_0cfc6"]
 
 [node name="Film" type="CanvasLayer" unique_id=824569356]
 layer = 100

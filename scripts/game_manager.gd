@@ -17,7 +17,6 @@ func can_take_photo() -> bool:
 func use_film() -> void:
 	film_remaining -= 1
 
-
 signal journal_visibility_requested(is_open: bool)
 signal pause_changed(is_open: bool)
 signal pause_settings_changed(is_open: bool)
@@ -33,16 +32,13 @@ const ARTIFACT_SCENE: PackedScene = preload("res://scenes/artifact.tscn")
 # Global camera progress
 var pictures_taken: int = 0
 var pictures_remaining: int = 10
-var camera_battery: float = 100.0
+var camera_battery: int = 100
 
 # Global journal progress
 var recorded_cryptids: Array = []
 var recorded_creatures: Array = []
 var cryptids_taken: int = 0
 var creatures_taken: int = 0
-
-# Global environment progress
-var time_of_day: int = 0
 
 var _journal_open := false
 var _journal_transitioning := false
@@ -54,8 +50,8 @@ var _camera_closeup_active := false
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
-var _music_level: float = 0.0
-var _sound_level: float = 0.0
+var _music_level: float = 100.0
+var _sound_level: float = 100.0
 
 func _ready() -> void:
 	# This node must continue receiving Escape and journal input while the tree is paused.

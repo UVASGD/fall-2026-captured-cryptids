@@ -48,6 +48,7 @@ func _when_clicked() -> void:
 	# 1. PATH FOR NORMAL CREATURES (Only highlight, do NOT touch the camera)
 	if !has_closeup_transition:
 		modulate = Color.RED if is_cryptid else Color.GREEN
+		GameManager.use_film()   # only reached when a creature is in frame
 		record_capture()
 		is_captured = true
 		set_revealed(true)
@@ -65,6 +66,7 @@ func _when_clicked() -> void:
 			
 		State.ZOOMED_IN:
 			modulate = Color.RED if is_cryptid else Color.GREEN
+			GameManager.use_film()   # only reached when a creature is in frame
 			record_capture()
 			is_captured = true
 			current_state = State.CAPTURED

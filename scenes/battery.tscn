@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bb1ffoq5aofim"]
+
+[ext_resource type="Texture2D" uid="uid://7886051sl0ii" path="res://assets/art/battery/battery4.png" id="1_bavnn"]
+[ext_resource type="Script" uid="uid://cgif6ldb0fhit" path="res://scripts/battery.gd" id="2_ytmnr"]
+
+[node name="CameraBattery" type="Sprite2D" unique_id=1135874831]
+texture = ExtResource("1_bavnn")
+script = ExtResource("2_ytmnr")
+
+[node name="BatteryPercent" type="Label" parent="." unique_id=739323670]
+offset_left = 15.0
+offset_top = -5.0
+offset_right = 32.0
+offset_bottom = 5.0
+text = "100%"
+
+[node name="DepletionDebug" type="Label" parent="." unique_id=1273025212]
+offset_left = -13.0
+offset_top = 6.0
+offset_right = 4.0
+offset_bottom = 16.0
+text = "0"
+
+[node name="DepletionTimer" type="Timer" parent="." unique_id=288265472]
+one_shot = true

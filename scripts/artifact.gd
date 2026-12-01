@@ -3,10 +3,13 @@ class_name Artifact
 
 @export var artifact_name: String = ""
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var base_x: float = 0.0
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _ready() -> void:
+	base_x = position.x
+
+func _process(_delta: float) -> void:
+	# Draw at the copy of our spawn x nearest the camera so we survive the world wrap.
+	var cam := get_viewport().get_camera_2d()
+	if cam:
+		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)

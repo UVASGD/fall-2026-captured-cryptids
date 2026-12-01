@@ -28,6 +28,7 @@ var current_state: State = State.ZOOMED_OUT
 		collision_size = value
 		_update_collision()
 
+var base_x: float = 0.0
 var is_captured: bool = false
 var revealed: bool = false
 var normal_path
@@ -82,12 +83,18 @@ func record_capture() -> void:
 		list.append(creature_name)
 
 func _process(_delta: float) -> void:
-	pass
+	if Engine.is_editor_hint():
+		return
+	# Draw at the copy of our spawn x nearest the camera so we survive the world wrap.
+	var cam := get_viewport().get_camera_2d()
+	if cam:
+		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	
+	base_x = position.x
+
 	collision_shape.shape = collision_shape.shape.duplicate()
 	if collision_size == Vector2.ZERO and sprite_frames:
 		var texture := sprite_frames.get_frame_texture(animation, 0)

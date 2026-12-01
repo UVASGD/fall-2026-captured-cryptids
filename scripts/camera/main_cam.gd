@@ -9,8 +9,8 @@ extends Camera2D
 @export var main_background_node: Sprite2D
 @export var closeup_background_texture: Texture2D
 
-const WRAP_LEFT := -600
-const WRAP_RIGHT := 600
+const WRAP_LEFT := -480
+const WRAP_RIGHT := 480
 
 enum CloseupState { IDLE, ENTERING, ACTIVE, EXITING }
 

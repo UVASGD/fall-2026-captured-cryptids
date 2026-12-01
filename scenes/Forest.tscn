@@ -87,7 +87,7 @@ scale = Vector2(5069.0005, 158)
 texture = SubResource("CanvasTexture_cghdb")
 
 [node name="Parallax2D2" type="Parallax2D" parent="Main Background" unique_id=561889001]
-scroll_scale = Vector2(0.4, 0.4)
+scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(480, 0)
 repeat_times = 10
 
@@ -97,7 +97,8 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("12_hpon2")
 
 [node name="Parallax2D" type="Parallax2D" parent="Main Background" unique_id=2139034097]
-scroll_scale = Vector2(0.95, 0.95)
+scroll_scale = Vector2(1, 1)
+repeat_size = Vector2(960, 0)
 repeat_times = 10
 
 [node name="ForegroundLayer" type="Sprite2D" parent="Main Background/Parallax2D" unique_id=1815421001]

@@ -112,3 +112,4 @@ texture = SubResource("CompressedTexture2D_1qwms")
 stream = ExtResource("9_1qwms")
 volume_db = 10.947
 autoplay = true
+bus = &"Music"

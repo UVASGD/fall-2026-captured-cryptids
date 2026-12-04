@@ -3,8 +3,6 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	loading_text()
-	GameManager.camera_battery = 100
-	GameManager.max_film = 24
 	await GameManager.start_spawn()
 	$AudioStreamPlayer.play()
 	$Fades/LoadingBackground/LoadingFade.play("LoadingFade")
@@ -22,3 +20,4 @@ func _process(delta: float) -> void:
 
 func _on_loading_fade_animation_finished(anim_name: StringName) -> void:
 	$Fades/LoadingBackground.visible = false
+	GameManager.set_loading(false)

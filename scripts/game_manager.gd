@@ -47,6 +47,7 @@ var _pause_settings_open := false
 var _camera_open := false
 var _camera_transitioning := false
 var _camera_closeup_active := false
+var _is_loading := false
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -60,6 +61,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _unhandled_input(event: InputEvent) -> void:
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path != "res://scenes/Forest.tscn":
+		return
+	if _is_loading:
+		return
 	if not event.is_pressed():
 		return
 	if event is InputEventKey and event.is_echo():
@@ -114,6 +120,9 @@ func is_gameplay_input_locked() -> bool:
 
 func can_capture_with_camera() -> bool:
 	return _camera_open and not is_gameplay_input_locked()
+
+func set_loading(value: bool) -> void:
+	_is_loading = value
 
 func open_pause() -> void:
 	if _pause_open:
@@ -216,6 +225,21 @@ func set_camera_closeup_active(is_active: bool) -> void:
 
 func _sync_scene_tree_pause() -> void:
 	get_tree().paused = _pause_open or _journal_open
+
+func reset_state() -> void:
+	camera_battery = 100
+	max_film = 24
+	sandbox_mode = false
+	_pause_open = false
+	_pause_settings_open = false
+	_journal_open = false
+	_journal_transitioning = false
+	_camera_open = false
+	_camera_transitioning = false
+	_camera_closeup_active = false
+	_is_loading = false
+	get_tree().paused = false
+	state_changed.emit()
 	
 func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float) -> Creature:
 	var root := get_tree().current_scene.find_child("CreatureRoot", true, false)
@@ -283,6 +307,7 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 func start_spawn() -> void:
 	# Placeholder spawns, in the future put these spawns into actual levels
 	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, x, y
+	_is_loading = true
 	await get_tree().process_frame
 	if sandbox_mode:
 		spawn_creature("deer", false, false, -470.0, 15.0)

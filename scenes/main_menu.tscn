@@ -1,46 +1,73 @@
 [gd_scene format=3 uid="uid://bxstqc3q6ca4n"]
 
 [ext_resource type="Script" uid="uid://cu8af78w62exp" path="res://scripts/ui/buttons/play_button.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://ocdjiuj13lvb" path="res://assets/mainmenu/homescreen.jpg" id="1_wu84c"]
 [ext_resource type="Script" uid="uid://cq15yni335yrq" path="res://scripts/ui/buttons/sandbox_button.gd" id="2_bqqt6"]
-[ext_resource type="Script" uid="uid://c2ux7kgkpvayn" path="res://scripts/ui/buttons/exit_button.gd" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://c2ux7kgkpvayn" path="res://scripts/ui/buttons/credits_button.gd" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://dqo7n5iodrkjm" path="res://assets/mainmenu/playbutton.png" id="2_oa1go"]
+[ext_resource type="Texture2D" uid="uid://dikr5qdxqrw0q" path="res://assets/mainmenu/practicebutton.png" id="3_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://6rv8b5opkju7" path="res://assets/mainmenu/creditsbutton.png" id="4_jk1qb"]
 
 [node name="MainMenu" type="Node2D" unique_id=1868384222]
 
-[node name="Title(Remove)" type="Label" parent="." unique_id=475153639]
-offset_left = 112.0
-offset_top = 82.0
-offset_right = 180.0
-offset_bottom = 92.0
-text = "Totally Cool Game"
-metadata/_edit_use_anchors_ = true
+[node name="TitleScreen" type="TextureRect" parent="." unique_id=1058649632]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 3839.0
+offset_bottom = 2159.0
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("1_wu84c")
 
-[node name="PlayButton" type="Button" parent="." unique_id=1823471728]
-offset_left = 36.0
-offset_top = 31.0
-offset_right = 76.0
-offset_bottom = 71.0
-text = "Play"
+[node name="Play" type="TextureRect" parent="." unique_id=141997319]
+offset_left = 13.0
+offset_top = 64.0
+offset_right = 1204.0
+offset_bottom = 527.0
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_oa1go")
+
+[node name="Sandbox" type="TextureRect" parent="." unique_id=1162848537]
+offset_left = -3.0
+offset_top = 84.0
+offset_right = 1188.0
+offset_bottom = 563.0
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("3_tbmy8")
+
+[node name="Credits" type="TextureRect" parent="." unique_id=1046083574]
+offset_left = 22.0
+offset_top = 106.0
+offset_right = 1213.0
+offset_bottom = 569.0
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("4_jk1qb")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1438121586]
+offset_left = 28.0
+offset_top = 79.0
+offset_right = 80.0
+offset_bottom = 89.0
+rotation = -0.13264503
+flat = true
 script = ExtResource("1_l6cm7")
-metadata/_edit_use_anchors_ = true
 
-[node name="SandboxButton" type="Button" parent="." unique_id=858124250]
-offset_left = 91.0
-offset_top = 32.0
-offset_right = 131.0
-offset_bottom = 72.0
-text = "Sandbox Mode"
+[node name="SandboxButton" type="Button" parent="." unique_id=1615881552]
+offset_left = 10.999991
+offset_top = 93.0
+offset_right = 62.999992
+offset_bottom = 103.0
+rotation = 0.1134464
+flat = true
 script = ExtResource("2_bqqt6")
-metadata/_edit_use_anchors_ = true
 
-[node name="ExitButton" type="Button" parent="." unique_id=260272793]
-offset_left = 36.0
-offset_top = 81.0
-offset_right = 76.0
-offset_bottom = 121.0
-text = "Exit"
+[node name="CreditsButton" type="Button" parent="." unique_id=885668770]
+offset_left = 35.0
+offset_top = 116.0
+offset_right = 93.0
+offset_bottom = 128.0
+flat = true
 script = ExtResource("2_ekxnf")
-metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="SandboxButton" to="SandboxButton" method="_on_pressed"]
-[connection signal="pressed" from="ExitButton" to="ExitButton" method="_on_pressed"]
+[connection signal="pressed" from="CreditsButton" to="CreditsButton" method="_on_pressed"]

@@ -7,40 +7,40 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	credits.text = """[center]
-[font_size=32]Captured Cryptids[/font_size]
+[font_size=25]Captured Cryptids[/font_size]
 
 
-[font_size=20]Directors[/font_size]
-[font_size=14]
+[font_size=16]Directors[/font_size]
+[font_size=12]
 Caroline Bruner
 Riley Seewer
 [/font_size]
 
 
 
-[font_size=20]Programmers[/font_size]
-[font_size=14]
+[font_size=16]Programmers[/font_size]
+[font_size=12]
 Blank
 [/font_size]
 
 
 
-[font_size=20]Artists[/font_size]
-[font_size=14]
+[font_size=16]Artists[/font_size]
+[font_size=12]
 Blank
 [/font_size]
 
 
 
-[font_size=20]Musicians[/font_size]
-[font_size=14]
+[font_size=16]Musicians[/font_size]
+[font_size=12]
 Blank
 [/font_size]
 
 
 
-[font_size=20]Writers[/font_size]
-[font_size=14]
+[font_size=16]Writers[/font_size]
+[font_size=12]
 Blank
 [/font_size]
 

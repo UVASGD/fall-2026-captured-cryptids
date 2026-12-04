@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://l3h1draajnuc"]
+
+[ext_resource type="Script" uid="uid://dmri685mdwu6" path="res://scripts/buttons/return_to_main.gd" id="1_mqjok"]
+
+[node name="Ending" type="Node2D" unique_id=1868384222]
+
+[node name="EndingOutcome" type="Label" parent="." unique_id=475153639]
+offset_left = 87.0
+offset_top = 16.0
+offset_right = 155.0
+offset_bottom = 26.0
+text = "Bad Ending"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="EndingDescription" type="Label" parent="." unique_id=1045899949]
+offset_left = 44.000008
+offset_top = 31.0
+offset_right = 236.0
+offset_bottom = 41.0
+scale = Vector2(0.8, 0.8)
+text = "You didn't capture all them cryptids skill issue"
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=260272793]
+offset_left = 92.0
+offset_top = 81.0
+offset_right = 168.0
+offset_bottom = 121.0
+scale = Vector2(0.8, 0.8)
+text = "Return to Main Menu"
+script = ExtResource("1_mqjok")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="MainMenuButton" to="MainMenuButton" method="_on_pressed"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://10jekj3aofg3"]
+
+[ext_resource type="Script" uid="uid://dq1ru0b4staao" path="res://scripts/credits.gd" id="1_0bpdh"]
+
+[node name="AbsoluteCinema" type="Node2D" unique_id=223067396]
+script = ExtResource("1_0bpdh")
+
+[node name="Background" type="ColorRect" parent="." unique_id=217843477]
+offset_right = 240.0
+offset_bottom = 135.0
+color = Color(0, 0, 0, 1)
+
+[node name="CreditsRoll" type="RichTextLabel" parent="." unique_id=966260111]
+offset_top = 139.0
+offset_right = 240.0
+offset_bottom = 179.0
+bbcode_enabled = true
+text = "Captured Cryptids"
+fit_content = true

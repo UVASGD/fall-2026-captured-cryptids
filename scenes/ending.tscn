@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://l3h1draajnuc"]
 
-[ext_resource type="Script" uid="uid://dmri685mdwu6" path="res://scripts/buttons/return_to_main.gd" id="1_mqjok"]
+[ext_resource type="Script" uid="uid://dmri685mdwu6" path="res://scripts/ui/buttons/return_to_main.gd" id="1_mqjok"]
 
 [node name="Ending" type="Node2D" unique_id=1868384222]
 

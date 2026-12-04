@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bxstqc3q6ca4n"]
 
-[ext_resource type="Script" uid="uid://cu8af78w62exp" path="res://scripts/buttons/play_button.gd" id="1_l6cm7"]
-[ext_resource type="Script" uid="uid://cq15yni335yrq" path="res://scripts/buttons/sandbox_button.gd" id="2_bqqt6"]
-[ext_resource type="Script" uid="uid://c2ux7kgkpvayn" path="res://scripts/buttons/exit_button.gd" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://cu8af78w62exp" path="res://scripts/ui/buttons/play_button.gd" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://cq15yni335yrq" path="res://scripts/ui/buttons/sandbox_button.gd" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://c2ux7kgkpvayn" path="res://scripts/ui/buttons/exit_button.gd" id="2_ekxnf"]
 
 [node name="MainMenu" type="Node2D" unique_id=1868384222]
 

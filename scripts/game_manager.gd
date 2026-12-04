@@ -53,6 +53,7 @@ var _static_toggle := true
 var _music_level: float = 1.0
 var _sound_level: float = 1.0
 var _master_audio_level: float = 1.0
+var sandbox_mode: bool = false
 
 func _ready() -> void:
 	# This node must continue receiving Escape and journal input while the tree is paused.
@@ -283,16 +284,17 @@ func start_spawn() -> void:
 	# Placeholder spawns, in the future put these spawns into actual levels
 	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, x, y
 	await get_tree().process_frame
-	spawn_creature("deer", false, false, -470.0, 15.0)
-	spawn_creature("deer", true, false, -122.0, 15.0)
-	spawn_creature("palemoth", false, false, -670.0, -1.0)
-	spawn_creature("palemoth", true, false, -616.0, -65.0)
-	spawn_creature("blackwalnut", false, false, -355.0, -8.0)
-	spawn_creature("blackwalnut", true, false, -218.0, -8.0)
-	spawn_creature("mothbush", false, true, -546.0, 20.0)
-	spawn_creature("owl", false, false, -275.0, 25.0)
-	spawn_creature("owl", true, false, -400.0, 25.0)
-	
-	# Spawn Artifact parameters: Artifact Name, x, y
-	spawn_artifact("AudioRecorder", 0, 0)
-	spawn_artifact("Polaroid", 25, 0)
+	if sandbox_mode:
+		spawn_creature("deer", false, false, -470.0, 15.0)
+		spawn_creature("deer", true, false, -122.0, 15.0)
+		spawn_creature("palemoth", false, false, -670.0, -1.0)
+		spawn_creature("palemoth", true, false, -616.0, -65.0)
+		spawn_creature("blackwalnut", false, false, -355.0, -8.0)
+		spawn_creature("blackwalnut", true, false, -218.0, -8.0)
+		spawn_creature("mothbush", false, true, -546.0, 20.0)
+		spawn_creature("owl", false, false, -275.0, 25.0)
+		spawn_creature("owl", true, false, -400.0, 25.0)
+		
+		# Spawn Artifact parameters: Artifact Name, x, y
+		spawn_artifact("AudioRecorder", 0, 0)
+		spawn_artifact("Polaroid", 25, 0)

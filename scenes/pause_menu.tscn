@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqhlktevebqoj" path="res://scripts/ui/pause_menu.gd" id="1_1s2dm"]
 [ext_resource type="Shader" uid="uid://bmmwhmrjde04w" path="res://scenes/Forest.gdshader" id="2_88e76"]
+[ext_resource type="Script" uid="uid://dkrpabvhxkqpl" path="res://scripts/buttons/return_main_menu_button.gd" id="4_v4r4p"]
 [ext_resource type="Script" uid="uid://bhqtbki340m5p" path="res://scripts/ui/leave_game_button.gd" id="5_cmnsq"]
 [ext_resource type="Texture2D" uid="uid://8eu8ft7oayhu" path="res://assets/art/ui/PauseBackground.png" id="5_v4r4p"]
 [ext_resource type="PackedScene" uid="uid://ncusagr7wieq" path="res://scenes/settings_menu.tscn" id="8_88e76"]
@@ -78,6 +79,13 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Options"
 expand_icon = true
+
+[node name="MainMenu" type="Button" parent="PauseMenu/PauseBackground/MarginContainer/VBoxContainer" unique_id=1467761060]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Return to Title"
+expand_icon = true
+script = ExtResource("4_v4r4p")
 
 [node name="Leave Game" type="Button" parent="PauseMenu/PauseBackground/MarginContainer/VBoxContainer" unique_id=1890895447]
 unique_name_in_owner = true

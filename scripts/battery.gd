@@ -16,6 +16,9 @@ var battery_textures: Array[Texture2D] = [
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_battery_display()
+	if GameManager.sandbox_mode:
+		return
+	
 	while battery > 0:
 		await depletionTimer()
 		battery = maxi(battery - battery_depletion, 0)

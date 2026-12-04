@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://bxstqc3q6ca4n"]
 
 [ext_resource type="Script" uid="uid://cu8af78w62exp" path="res://scripts/buttons/play_button.gd" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://cq15yni335yrq" path="res://scripts/buttons/sandbox_button.gd" id="2_bqqt6"]
 [ext_resource type="Script" uid="uid://c2ux7kgkpvayn" path="res://scripts/buttons/exit_button.gd" id="2_ekxnf"]
 
 [node name="MainMenu" type="Node2D" unique_id=1868384222]
 
 [node name="Title(Remove)" type="Label" parent="." unique_id=475153639]
 offset_left = 112.0
-offset_top = 70.0
+offset_top = 82.0
 offset_right = 180.0
-offset_bottom = 80.0
+offset_bottom = 92.0
 text = "Totally Cool Game"
 metadata/_edit_use_anchors_ = true
 
@@ -22,6 +23,15 @@ text = "Play"
 script = ExtResource("1_l6cm7")
 metadata/_edit_use_anchors_ = true
 
+[node name="SandboxButton" type="Button" parent="." unique_id=858124250]
+offset_left = 91.0
+offset_top = 32.0
+offset_right = 131.0
+offset_bottom = 72.0
+text = "Sandbox Mode"
+script = ExtResource("2_bqqt6")
+metadata/_edit_use_anchors_ = true
+
 [node name="ExitButton" type="Button" parent="." unique_id=260272793]
 offset_left = 36.0
 offset_top = 81.0
@@ -32,4 +42,5 @@ script = ExtResource("2_ekxnf")
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="SandboxButton" to="SandboxButton" method="_on_pressed"]
 [connection signal="pressed" from="ExitButton" to="ExitButton" method="_on_pressed"]

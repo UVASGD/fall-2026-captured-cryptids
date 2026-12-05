@@ -208,3 +208,11 @@ autoplay = true
 bus = &"Music"
 
 [connection signal="animation_finished" from="Fades/LoadingBackground/LoadingFade" to="." method="_on_loading_fade_animation_finished"]
+
+[node name="EndFadeLayer" type="CanvasLayer" parent="." unique_id=115170617]
+layer = 100
+
+[node name="EndFadeRect" type="ColorRect" parent="EndFadeLayer" unique_id=1307455932]
+offset_right = 253.0
+offset_bottom = 141.0
+color = Color(0, 0, 0, 0)

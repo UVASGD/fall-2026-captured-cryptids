@@ -7,8 +7,9 @@ const LAST_PAGE := 11
 # Add entries here as you add more creatures/artifacts.
 const PAGE_CREATURES := {
 	0: "deer",
-	1: "blackwalnut",
+	1: "owl",
 	2: "palemoth",
+	3: "blackwalnut",
 }
 
 var current_page := -1
@@ -52,7 +53,7 @@ func show_page(page_index: int) -> void:
 func _is_page_unlocked(page_index: int) -> bool:
 	if not PAGE_CREATURES.has(page_index):
 		return false
-	return GameManager.recorded_creatures.has(PAGE_CREATURES[page_index])
+	return GameManager.recorded_cryptids.has(PAGE_CREATURES[page_index])
 
 func _hide_all_pages() -> void:
 	for page in pages:

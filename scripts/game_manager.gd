@@ -288,6 +288,11 @@ func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: flo
 		hitbox_y = -0.125
 		rectangle_x = 5.25
 		rectangle_y = 6.25
+	elif creature_name == "flytrap":
+		hitbox_x = -0.812
+		hitbox_y = -0.125
+		rectangle_x = 4.625
+		rectangle_y = 6.75
 	creature.collision_size = Vector2(rectangle_x, rectangle_y)
 	creature.collision_position = Vector2(hitbox_x, hitbox_y)
 	
@@ -323,6 +328,8 @@ func start_spawn() -> void:
 		spawn_creature("mothbush", false, true, 65.0, 20.0)
 		spawn_creature("owl", false, false, -330.0, 25.0)
 		spawn_creature("owl", true, false, 100.0, 25.0)
+		spawn_creature("flytrap", false, false, -530.0, 30.0)
+		spawn_creature("flytrap", true, false, 250.0, 30.0)
 		
 		# Spawn Artifact parameters: Artifact Name, x, y
 		spawn_artifact("AudioRecorder", -277, 32)

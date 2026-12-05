@@ -1,0 +1,143 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://pj6tyw452iyh"]
+
+[ext_resource type="Texture2D" uid="uid://y3xo16q0gbwk" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-1.png" id="1_crog8"]
+[ext_resource type="Texture2D" uid="uid://ctlo1c2rl4caq" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-2.png" id="2_k5pk0"]
+[ext_resource type="Texture2D" uid="uid://bojcyvrk8arih" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-3.png" id="3_cn7sk"]
+[ext_resource type="Texture2D" uid="uid://bktu32wr526l5" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-4.png" id="4_4dbvy"]
+[ext_resource type="Texture2D" uid="uid://cjajt8t84aim6" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-5.png" id="5_hfksy"]
+[ext_resource type="Texture2D" uid="uid://c7uj0f1a1dkuv" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-6.png" id="6_0fdnc"]
+[ext_resource type="Texture2D" uid="uid://ch2n3b8kee2x4" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-7.png" id="7_wc3qg"]
+[ext_resource type="Texture2D" uid="uid://be1jhtriho37h" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-8.png" id="8_bthlc"]
+[ext_resource type="Texture2D" uid="uid://6yyk64exvmln" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-9.png" id="9_eb5yl"]
+[ext_resource type="Texture2D" uid="uid://uefa0hsmj0jw" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-10.png" id="10_b8fgf"]
+[ext_resource type="Texture2D" uid="uid://dxps0tgjrynpg" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-11.png" id="11_qilgw"]
+[ext_resource type="Texture2D" uid="uid://b1fo75psbdqp0" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-12.png" id="12_48nnr"]
+[ext_resource type="Texture2D" uid="uid://cxwieobtmu0ec" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-13.png" id="13_disld"]
+[ext_resource type="Texture2D" uid="uid://cldwe5xbvgnhc" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-14.png" id="14_15gnj"]
+[ext_resource type="Texture2D" uid="uid://bsia0rj6u5xr5" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-15.png" id="15_xp2ba"]
+[ext_resource type="Texture2D" uid="uid://i3kq2gcmcvdr" path="res://assets/art/creatures/flytrap - cryptid/venusflytrap-cryptid-16.png" id="16_5ym73"]
+[ext_resource type="Texture2D" uid="uid://bbcka7eoi5er8" path="res://assets/art/creatures/flytrap/venusflytrap-1.png" id="17_skfhk"]
+[ext_resource type="Texture2D" uid="uid://7u8ca8jqyl3w" path="res://assets/art/creatures/flytrap/venusflytrap-2.png" id="18_fk5g6"]
+[ext_resource type="Texture2D" uid="uid://crs55fo7ccogs" path="res://assets/art/creatures/flytrap/venusflytrap-3.png" id="19_gbbi5"]
+[ext_resource type="Texture2D" uid="uid://bngr6hjcwl6vp" path="res://assets/art/creatures/flytrap/venusflytrap-4.png" id="20_0ikpx"]
+[ext_resource type="Texture2D" uid="uid://cs82rm3hjitil" path="res://assets/art/creatures/flytrap/venusflytrap-5.png" id="21_l0tc4"]
+[ext_resource type="Texture2D" uid="uid://d2q14mkuttkx7" path="res://assets/art/creatures/flytrap/venusflytrap-6.png" id="22_cyex2"]
+[ext_resource type="Texture2D" uid="uid://cq3py1856ogxp" path="res://assets/art/creatures/flytrap/venusflytrap-7.png" id="23_pfu6w"]
+[ext_resource type="Texture2D" uid="uid://bdciifvw1tugo" path="res://assets/art/creatures/flytrap/venusflytrap-8.png" id="24_seqwt"]
+[ext_resource type="Texture2D" uid="uid://cu3k6rx2308us" path="res://assets/art/creatures/flytrap/venusflytrap-9.png" id="25_enskg"]
+[ext_resource type="Texture2D" uid="uid://dfouxubym5i5v" path="res://assets/art/creatures/flytrap/venusflytrap-10.png" id="26_rg4qu"]
+[ext_resource type="Texture2D" uid="uid://c85fo3v8u5ial" path="res://assets/art/creatures/flytrap/venusflytrap-11.png" id="27_ng4i6"]
+[ext_resource type="Texture2D" uid="uid://du48wrj3ng7bh" path="res://assets/art/creatures/flytrap/venusflytrap-12.png" id="28_pywra"]
+[ext_resource type="Texture2D" uid="uid://cdampn1qy8se4" path="res://assets/art/creatures/flytrap/venusflytrap-13.png" id="29_7k1me"]
+[ext_resource type="Texture2D" uid="uid://bjnn2s1l3l65b" path="res://assets/art/creatures/flytrap/venusflytrap-14.png" id="30_t4iul"]
+[ext_resource type="Texture2D" uid="uid://d33ql4evb35du" path="res://assets/art/creatures/flytrap/venusflytrap-15.png" id="31_ljxl4"]
+[ext_resource type="Texture2D" uid="uid://bkyupblnabeb7" path="res://assets/art/creatures/flytrap/venusflytrap-16.png" id="32_6i4i2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_crog8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k5pk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cn7sk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4dbvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hfksy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0fdnc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wc3qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bthlc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_eb5yl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_b8fgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qilgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_48nnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_disld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_15gnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xp2ba")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_5ym73")
+}],
+"loop": false,
+"name": &"cryptid",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_skfhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fk5g6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_gbbi5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_0ikpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_l0tc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_cyex2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_pfu6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_seqwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_enskg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_rg4qu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_ng4i6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_pywra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_7k1me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_t4iul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_ljxl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_6i4i2")
+}],
+"loop": false,
+"name": &"normal",
+"speed": 8.0
+}]

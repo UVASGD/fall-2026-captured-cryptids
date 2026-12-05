@@ -18,5 +18,4 @@ scale = Vector2(8, 8)
 script = ExtResource("2_mmtec")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1763225228]
-position = Vector2(-0.375, -0.125)
 shape = SubResource("RectangleShape2D_i0oq0")

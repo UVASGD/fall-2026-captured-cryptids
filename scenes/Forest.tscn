@@ -3,13 +3,32 @@
 [ext_resource type="Script" uid="uid://dewhevkf646e0" path="res://scripts/forest.gd" id="1_e0x3u"]
 [ext_resource type="Texture2D" uid="uid://b7pi0qqtbp4j6" path="res://assets/art/creatures/background/4_87.png" id="3_cu2fu"]
 [ext_resource type="PackedScene" uid="uid://dapvlr3gs0q5c" path="res://BookMenu/bookmenu.tscn" id="3_rcklr"]
+[ext_resource type="Texture2D" uid="uid://bqehkpcbbcnq2" path="res://shaders/rgba-noise-medium.png" id="3_u7iwk"]
 [ext_resource type="PackedScene" uid="uid://bb1ffoq5aofim" path="res://scenes/battery.tscn" id="4_6w704"]
 [ext_resource type="Script" uid="uid://dlcbh40cfvktj" path="res://scripts/journal.gd" id="5_j4pel"]
 [ext_resource type="PackedScene" uid="uid://1wc44a78b3f4" path="res://scenes/pause_menu.tscn" id="7_r1wi6"]
 [ext_resource type="AudioStream" uid="uid://dxm8x6yep3hk1" path="res://assets/SoundTracks/NormalSoundingCCLevel.wav" id="9_1qwms"]
+[ext_resource type="Shader" uid="uid://cmpxwnaob4pl7" path="res://shaders/crt.gdshader" id="11_2qkej"]
 [ext_resource type="Shader" uid="uid://bmmwhmrjde04w" path="res://scenes/Forest.gdshader" id="11_f7c5t"]
 [ext_resource type="Texture2D" uid="uid://s3vbqxxh1mpw" path="res://assets/art/creatures/background/BG_Draft_1_Top_Layer.png" id="12_hpon2"]
 [ext_resource type="PackedScene" uid="uid://dijtpgj3j3r2n" path="res://scenes/main_camera.tscn" id="75_c8yhr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u7iwk"]
+shader = ExtResource("11_2qkej")
+shader_parameter/vhs_resolution = Vector2(320, 240)
+shader_parameter/samples = 2
+shader_parameter/crease_noise = 2.0
+shader_parameter/crease_opacity = 1.0
+shader_parameter/filter_intensity = 0.10000000149012
+shader_parameter/tape_crease_smear = 1.5000000223518
+shader_parameter/tape_crease_intensity = 0.80000001192096
+shader_parameter/tape_crease_jitter = 0.2999999932944
+shader_parameter/tape_crease_speed = 0.5
+shader_parameter/tape_crease_discoloration = 0.0
+shader_parameter/bottom_border_thickness = 30.20000045001624
+shader_parameter/bottom_border_jitter = 24.0
+shader_parameter/noise_intensity = 0.20000000298024
+shader_parameter/noise_texture = ExtResource("3_u7iwk")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4sgv5"]
 shader = ExtResource("11_f7c5t")
@@ -60,6 +79,18 @@ _data = {
 [node name="GameRoot" type="Node2D" unique_id=1296171585]
 script = ExtResource("1_e0x3u")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1077833070]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=406696424]
+material = SubResource("ShaderMaterial_u7iwk")
+custom_minimum_size = Vector2(240, 135)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
 [node name="MainCamera" parent="." unique_id=1470264754 node_paths=PackedStringArray("fade_rect", "main_background_node") instance=ExtResource("75_c8yhr")]
 limit_right = 478
 fade_rect = NodePath("../PauseBlurLayer/FadeRect")
@@ -85,6 +116,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="InputShield" type="Control" parent="Journal" unique_id=1260211426]
 z_index = -1
@@ -94,6 +126,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Journal" parent="Journal" unique_id=2056271101 instance=ExtResource("3_rcklr")]
 
@@ -112,6 +145,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Main Background" type="CanvasLayer" parent="." unique_id=1878322158]
 layer = 0
@@ -152,6 +186,7 @@ offset_right = 240.0
 offset_bottom = 135.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="LoadingText" type="Label" parent="Fades/LoadingBackground" unique_id=383474947]
 layout_mode = 0
@@ -160,6 +195,7 @@ offset_top = 63.0
 offset_right = 143.0
 offset_bottom = 73.0
 text = "Loading..."
+metadata/_edit_use_anchors_ = true
 
 [node name="LoadingFade" type="AnimationPlayer" parent="Fades/LoadingBackground" unique_id=1236100046]
 root_node = NodePath("../..")

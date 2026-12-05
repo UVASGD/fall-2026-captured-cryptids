@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b54h7106pdo2l" path="res://BookMenu/bookmenu.gd" id="1_am6ud"]
 [ext_resource type="Texture2D" uid="uid://dhyj2ixkvaj72" path="res://BookMenu/Journal_Placeholder.jpeg" id="2_op5li"]
-[ext_resource type="Texture2D" uid="uid://dgsqvfd03lx7y" path="res://BookMenu/RightArrow_placeholder.jpeg" id="3_d42ad"]
 [ext_resource type="Texture2D" uid="uid://dmsgc8sogbnpg" path="res://BookMenu/Deer_Placeholder.png" id="3_kk17l"]
 [ext_resource type="Texture2D" uid="uid://crc1fcuqn1ux4" path="res://BookMenu/AnimalPlaceholder.jpg" id="4_ma4mm"]
+[ext_resource type="Texture2D" uid="uid://bmtulqo7s0ve4" path="res://assets/art/ui/back.png" id="5_22rja"]
 [ext_resource type="Texture2D" uid="uid://bh0yher3sqi71" path="res://BookMenu/images (2).jpeg" id="6_ocmi6"]
 [ext_resource type="Texture2D" uid="uid://dogyfi7di0xsg" path="res://assets/art/creatures/deer/deer_regular_0000.png" id="6_rgyj1"]
+[ext_resource type="Texture2D" uid="uid://bpgp8rt62i6bs" path="res://assets/art/ui/next.png" id="6_v1cdq"]
+[ext_resource type="Texture2D" uid="uid://bdisd1m2g8o4g" path="res://assets/art/ui/prev.png" id="7_2ks60"]
 [ext_resource type="Texture2D" uid="uid://boc3ojpegnenk" path="res://assets/art/creatures/deer/deer_regular_0011.png" id="7_qih02"]
 [ext_resource type="Texture2D" uid="uid://ynerjy4tbc6x" path="res://BookMenu/images (3).jpeg" id="7_u0pjj"]
 [ext_resource type="Texture2D" uid="uid://ialr5fbfshh4" path="res://assets/art/creatures/deer-cryptid/deer_cryptid_0013.png" id="8_3d0a2"]
@@ -43,7 +45,7 @@ script = ExtResource("1_am6ud")
 
 [node name="JournalPlaceholder" type="Sprite2D" parent="." unique_id=1115377318]
 z_index = -2
-position = Vector2(1020.56256, 626.99994)
+position = Vector2(1008, 616)
 scale = Vector2(4.0277343, 4.6806283)
 texture = ExtResource("2_op5li")
 
@@ -72,7 +74,6 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="PageTraversal" type="Control" parent="." unique_id=1888898136]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -80,32 +81,33 @@ offset_bottom = 40.0
 
 [node name="BackButton" type="TextureButton" parent="PageTraversal" unique_id=2057379504]
 layout_mode = 0
-offset_left = 463.00006
-offset_top = 213.99994
-offset_right = 1059.0
-offset_bottom = 548.99994
-scale = Vector2(0.3008553, 0.28154972)
-texture_normal = ExtResource("3_d42ad")
+offset_left = 464.0
+offset_top = 200.0
+offset_right = 484.0
+offset_bottom = 220.0
+scale = Vector2(2.723559, 2.5487907)
+texture_normal = ExtResource("5_22rja")
 
 [node name="Next" type="TextureButton" parent="PageTraversal" unique_id=1436267025]
 layout_mode = 0
-offset_left = 1412.0
-offset_top = 871.0
-offset_right = 2008.0
-offset_bottom = 1206.0
-scale = Vector2(0.3008553, 0.28154972)
-texture_normal = ExtResource("3_d42ad")
+offset_left = 1504.0
+offset_top = 888.0
+offset_right = 1524.0
+offset_bottom = 908.0
+scale = Vector2(3.1660268, 2.962866)
+texture_normal = ExtResource("6_v1cdq")
 
 [node name="Before" type="TextureButton" parent="PageTraversal" unique_id=1233638397]
 layout_mode = 0
-offset_left = 474.00003
-offset_top = 871.0
-offset_right = 1070.0
-offset_bottom = 1206.0
-scale = Vector2(0.3008553, 0.28154972)
-texture_normal = ExtResource("3_d42ad")
+offset_left = 464.0
+offset_top = 880.00006
+offset_right = 484.0
+offset_bottom = 900.00006
+scale = Vector2(3.275585, 3.065394)
+texture_normal = ExtResource("7_2ks60")
 
 [node name="TableOfContents" type="Control" parent="." unique_id=811960900]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -328,7 +330,7 @@ offset_bottom = 39.99994
 
 [node name="DeerPlaceholder" type="Sprite2D" parent="AnimalPage1/ShowImage1" unique_id=2025114548]
 texture_filter = 1
-position = Vector2(-311.56, -41.00)
+position = Vector2(-311.56, -41)
 scale = Vector2(4.2, 4.2)
 texture = ExtResource("8_3d0a2")
 
@@ -396,7 +398,7 @@ texture = ExtResource("4_ma4mm")
 
 [node name="AnimalPlaceholder" type="Sprite2D" parent="AnimalPage2/ShowImage2" unique_id=201067088]
 texture_filter = 1
-position = Vector2(-1333.56, -667.00)
+position = Vector2(-1333.56, -667)
 scale = Vector2(7, 7)
 texture = SubResource("AtlasTexture_owlpg")
 
@@ -452,7 +454,7 @@ offset_bottom = 40.0
 
 [node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage3/ShowImage3" unique_id=1958272218]
 texture_filter = 1
-position = Vector2(-1333.56, -667.00)
+position = Vector2(-1333.56, -667)
 scale = Vector2(6.8, 6.8)
 texture = ExtResource("10_4aom0")
 
@@ -508,7 +510,7 @@ offset_bottom = 40.0
 
 [node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage4/ShowImage4" unique_id=1653714368]
 texture_filter = 1
-position = Vector2(-1333.56, -667.00)
+position = Vector2(-1333.56, -667)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("14_tl2rb")
 

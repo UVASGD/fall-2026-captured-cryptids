@@ -3,16 +3,16 @@
 [ext_resource type="Script" uid="uid://b54h7106pdo2l" path="res://BookMenu/bookmenu.gd" id="1_am6ud"]
 [ext_resource type="Texture2D" uid="uid://dln4tum1byu6g" path="res://assets/art/ui/JournalBackground.png" id="2_op5li"]
 [ext_resource type="Texture2D" uid="uid://crc1fcuqn1ux4" path="res://BookMenu/AnimalPlaceholder.jpg" id="4_ma4mm"]
-[ext_resource type="Texture2D" uid="uid://bmtulqo7s0ve4" path="res://assets/art/ui/back.png" id="5_22rja"]
+[ext_resource type="Texture2D" uid="uid://xsmxbg4wen7c" path="res://assets/art/ui/back 2.png" id="5_jypxn"]
 [ext_resource type="Texture2D" uid="uid://kaadotq1jujw" path="res://assets/art/ui/Sprite-0003.png" id="6_22rja"]
 [ext_resource type="Texture2D" uid="uid://bh0yher3sqi71" path="res://BookMenu/images (2).jpeg" id="6_ocmi6"]
 [ext_resource type="Texture2D" uid="uid://dogyfi7di0xsg" path="res://assets/art/creatures/deer/deer_regular_0000.png" id="6_rgyj1"]
-[ext_resource type="Texture2D" uid="uid://bpgp8rt62i6bs" path="res://assets/art/ui/next.png" id="6_v1cdq"]
-[ext_resource type="Texture2D" uid="uid://bdisd1m2g8o4g" path="res://assets/art/ui/prev.png" id="7_2ks60"]
 [ext_resource type="Texture2D" uid="uid://boc3ojpegnenk" path="res://assets/art/creatures/deer/deer_regular_0011.png" id="7_qih02"]
+[ext_resource type="Texture2D" uid="uid://chqevs1mrrdv4" path="res://assets/art/ui/next 2.png" id="7_tyq6p"]
 [ext_resource type="Texture2D" uid="uid://ynerjy4tbc6x" path="res://BookMenu/images (3).jpeg" id="7_u0pjj"]
 [ext_resource type="Texture2D" uid="uid://ialr5fbfshh4" path="res://assets/art/creatures/deer-cryptid/deer_cryptid_0013.png" id="8_3d0a2"]
 [ext_resource type="Texture2D" uid="uid://ckc1l16tlyr02" path="res://BookMenu/images (4).jpeg" id="8_3kt0u"]
+[ext_resource type="Texture2D" uid="uid://8gglg61jp3bx" path="res://assets/art/ui/prev 2.png" id="8_8pohe"]
 [ext_resource type="Texture2D" uid="uid://by5s53twtii0x" path="res://assets/art/creatures/owl/owl_regular-Sheet.png" id="8_qih02"]
 [ext_resource type="Texture2D" uid="uid://7olxklr2e560" path="res://BookMenu/images (5).jpeg" id="9_a2blu"]
 [ext_resource type="Texture2D" uid="uid://4c7th1t3fv8o" path="res://assets/art/creatures/palemothreal/palemothreal_0000.png" id="9_ta8r8"]
@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://ur4yy7mt11hv" path="res://assets/art/ui/Button.png" id="12_btn"]
 [ext_resource type="Texture2D" uid="uid://c4njbn0ri481d" path="res://assets/art/ui/ButtonHover.png" id="13_btnh"]
 [ext_resource type="Texture2D" uid="uid://bj4nmrlesr6ga" path="res://assets/art/creatures/blackwalnut-cryptid/BlackWalnutFake_0007.png" id="14_tl2rb"]
+[ext_resource type="Texture2D" uid="uid://lpw63vup52kv" path="res://assets/art/creatures/palemothfake/palemothfake_0009.png" id="15_xb2ku"]
+[ext_resource type="Texture2D" uid="uid://tgxtkrtmtrq4" path="res://assets/art/creatures/blackwalnut-cryptid/BlackWalnutFake_0020.png" id="19_tyq6p"]
 [ext_resource type="Script" uid="uid://cjjnxrxkb5vrg" path="res://BookMenu/journal_creature.gd" id="20_jcre"]
 [ext_resource type="SpriteFrames" uid="uid://cytfkh5j2e3dg" path="res://assets/resources/blackwalnut_animations.tres" id="21_blackwalnut"]
 [ext_resource type="SpriteFrames" uid="uid://c8b20pdmkotbg" path="res://assets/resources/deer_animations.tres" id="21_deer"]
@@ -33,6 +35,11 @@
 [sub_resource type="AtlasTexture" id="AtlasTexture_orrf5"]
 atlas = ExtResource("8_qih02")
 region = Rect2(0, 0, 48, 48)
+margin = Rect2(8, 8, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jypxn"]
+atlas = ExtResource("10_c6xvj")
+region = Rect2(96.227, 0.202, 47, 48)
 margin = Rect2(8, 8, 13, 13)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tl2rb"]
@@ -83,40 +90,40 @@ offset_bottom = 40.0
 
 [node name="BackButton" type="TextureButton" parent="PageTraversal" unique_id=2057379504]
 layout_mode = 0
-offset_left = 464.0
-offset_top = 200.0
-offset_right = 484.0
-offset_bottom = 220.0
-scale = Vector2(2.723559, 2.5487907)
-texture_normal = ExtResource("5_22rja")
+offset_left = 344.0
+offset_top = 240.00002
+offset_right = 354.0
+offset_bottom = 250.00002
+scale = Vector2(7.677144, 7.184509)
+texture_normal = ExtResource("5_jypxn")
 
 [node name="GreyBackground1" type="Sprite2D" parent="PageTraversal" unique_id=2021954091]
-position = Vector2(712, 568.75)
-scale = Vector2(4.74, 5.278571)
+position = Vector2(664, 584)
+scale = Vector2(5.37998, 5.598591)
 texture = ExtResource("6_22rja")
 
 [node name="GreyBackground2" type="Sprite2D" parent="PageTraversal" unique_id=1853362810]
-position = Vector2(1311.999, 568)
-scale = Vector2(4.74, 5.278571)
+position = Vector2(1328, 584)
+scale = Vector2(5.37998, 5.598591)
 texture = ExtResource("6_22rja")
 
 [node name="Next" type="TextureButton" parent="PageTraversal" unique_id=1436267025]
 layout_mode = 0
-offset_left = 1504.0
-offset_top = 888.0
-offset_right = 1524.0
-offset_bottom = 908.0
-scale = Vector2(3.1660268, 2.962866)
-texture_normal = ExtResource("6_v1cdq")
+offset_left = 1552.0001
+offset_top = 904.0
+offset_right = 1562.0001
+offset_bottom = 914.0
+scale = Vector2(10.685, 10)
+texture_normal = ExtResource("7_tyq6p")
 
 [node name="Before" type="TextureButton" parent="PageTraversal" unique_id=1233638397]
 layout_mode = 0
-offset_left = 464.0
-offset_top = 880.00006
-offset_right = 484.0
-offset_bottom = 900.00006
-scale = Vector2(3.275585, 3.065394)
-texture_normal = ExtResource("7_2ks60")
+offset_left = 344.00012
+offset_top = 903.99994
+offset_right = 354.00012
+offset_bottom = 913.99994
+scale = Vector2(10.558156, 9.88065)
+texture_normal = ExtResource("8_8pohe")
 
 [node name="TableOfContents" type="Control" parent="." unique_id=811960900]
 visible = false
@@ -127,11 +134,12 @@ offset_bottom = 40.0
 
 [node name="Animal 1" type="TextureButton" parent="TableOfContents" unique_id=1150353382]
 layout_mode = 0
-offset_left = 472.0
-offset_top = 216.0
-offset_right = 710.0
-offset_bottom = 461.3316
+offset_left = 416.00003
+offset_top = 224.00002
+offset_right = 654.0
+offset_bottom = 469.3316
 rotation = -0.001963821
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = ExtResource("6_rgyj1")
 texture_pressed = ExtResource("7_qih02")
 texture_hover = ExtResource("8_3d0a2")
@@ -141,12 +149,13 @@ stretch_mode = 0
 
 [node name="Animal 2" type="TextureButton" parent="TableOfContents" unique_id=692568959]
 layout_mode = 0
-offset_left = 741.0
-offset_top = 214.46739
-offset_right = 979.0
-offset_bottom = 459.799
+offset_left = 720.0
+offset_top = 240.0
+offset_right = 958.0
+offset_bottom = 485.3316
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = SubResource("AtlasTexture_orrf5")
-texture_pressed = ExtResource("13_btnh")
+texture_pressed = SubResource("AtlasTexture_jypxn")
 texture_hover = SubResource("AtlasTexture_tl2rb")
 texture_focused = ExtResource("13_btnh")
 ignore_texture_size = true
@@ -154,12 +163,13 @@ stretch_mode = 0
 
 [node name="Animal 3" type="TextureButton" parent="TableOfContents" unique_id=477329331]
 layout_mode = 0
-offset_left = 474.0
-offset_top = 482.4674
-offset_right = 712.0
-offset_bottom = 727.799
+offset_left = 416.00003
+offset_top = 472.00003
+offset_right = 654.0
+offset_bottom = 717.33167
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = ExtResource("9_ta8r8")
-texture_pressed = ExtResource("13_btnh")
+texture_pressed = ExtResource("15_xb2ku")
 texture_hover = ExtResource("10_4aom0")
 texture_focused = ExtResource("10_4aom0")
 ignore_texture_size = true
@@ -167,23 +177,25 @@ stretch_mode = 0
 
 [node name="Animal 4" type="TextureButton" parent="TableOfContents" unique_id=2018806742]
 layout_mode = 0
-offset_left = 741.0
-offset_top = 482.4674
-offset_right = 979.0
-offset_bottom = 727.799
+offset_left = 704.0
+offset_top = 488.0
+offset_right = 942.0
+offset_bottom = 733.3316
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = ExtResource("11_4aom0")
-texture_pressed = ExtResource("13_btnh")
-texture_hover = ExtResource("14_tl2rb")
+texture_pressed = ExtResource("14_tl2rb")
+texture_hover = ExtResource("19_tyq6p")
 texture_focused = ExtResource("13_btnh")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Animal 5" type="TextureButton" parent="TableOfContents" unique_id=582087793]
 layout_mode = 0
-offset_left = 474.0
-offset_top = 745.4674
-offset_right = 712.0
-offset_bottom = 990.799
+offset_left = 424.00003
+offset_top = 736.0
+offset_right = 662.0
+offset_bottom = 981.3316
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -193,10 +205,11 @@ stretch_mode = 0
 
 [node name="Animal 6" type="TextureButton" parent="TableOfContents" unique_id=372092819]
 layout_mode = 0
-offset_left = 741.0
-offset_top = 745.4674
-offset_right = 979.0
-offset_bottom = 990.799
+offset_left = 712.0
+offset_top = 736.0
+offset_right = 950.0
+offset_bottom = 981.33154
+scale = Vector2(1.0014962, 0.9981379)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -211,6 +224,7 @@ offset_top = 214.00003
 offset_right = 1324.0
 offset_bottom = 459.33163
 rotation = -0.001963821
+scale = Vector2(0.8724131, 0.8724131)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -225,6 +239,7 @@ offset_top = 215.0
 offset_right = 1581.0002
 offset_bottom = 460.3316
 rotation = -0.001963821
+scale = Vector2(0.8724131, 0.8724131)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -239,6 +254,7 @@ offset_top = 469.00003
 offset_right = 1322.0
 offset_bottom = 714.33167
 rotation = -0.001963821
+scale = Vector2(0.8724133, 0.8724133)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -253,6 +269,7 @@ offset_top = 467.00003
 offset_right = 1580.0001
 offset_bottom = 712.33167
 rotation = -0.001963821
+scale = Vector2(0.87241316, 0.87241316)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -267,6 +284,7 @@ offset_top = 732.0
 offset_right = 1322.0
 offset_bottom = 977.3316
 rotation = -0.001963821
+scale = Vector2(0.8724131, 0.8724131)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -281,6 +299,7 @@ offset_top = 737.0
 offset_right = 1584.0
 offset_bottom = 982.3316
 rotation = -0.001963821
+scale = Vector2(0.8724133, 0.8724133)
 texture_normal = ExtResource("12_btn")
 texture_pressed = ExtResource("13_btnh")
 texture_hover = ExtResource("13_btnh")
@@ -474,22 +493,21 @@ offset_bottom = 40.0
 
 [node name="PalemothRegular" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=1958272218]
 texture_filter = 1
-position = Vector2(-1330.56, -693.00006)
-scale = Vector2(7.4400196, 7.4400196)
+position = Vector2(-1328.562, -674.9995)
+scale = Vector2(8.08002, 8.08002)
 sprite_frames = ExtResource("21_palemoth")
 animation = &"normal"
 script = ExtResource("20_jcre")
 
 [node name="PalemothCryptid" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=110141838]
 texture_filter = 1
-position = Vector2(-730.55994, -693.00006)
-scale = Vector2(7.4400196, 7.4400196)
+position = Vector2(-704.5619, -674.9995)
+scale = Vector2(8.08002, 8.08002)
 sprite_frames = ExtResource("21_palemoth")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
 
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -540,21 +558,22 @@ offset_bottom = 40.0
 
 [node name="BlackwalnutRegular" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1653714368]
 texture_filter = 1
-position = Vector2(-1330.5625, -677.00006)
-scale = Vector2(2.5639527, 2.5639527)
+position = Vector2(-1387.8855, -662.26666)
+scale = Vector2(2.7446918, 2.7446916)
 sprite_frames = ExtResource("21_blackwalnut")
 animation = &"normal"
 script = ExtResource("20_jcre")
 
 [node name="BlackwalnutCryptid" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1458526193]
 texture_filter = 1
-position = Vector2(-730.5625, -677)
-scale = Vector2(2.5579946, 2.5579946)
+position = Vector2(-716.48987, -663.33234)
+scale = Vector2(2.760479, 2.7604787)
 sprite_frames = ExtResource("21_blackwalnut")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
 
 [node name="AnimalPage5" type="Control" parent="." unique_id=1768465902]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625

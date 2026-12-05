@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ecjnxosw45sr"]
+
+[sub_resource type="GDScript" id="GDScript_jvyjd"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func _on_back_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://BookMenu/bookmenu.tscn\")
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xdiwm"]
+load_path = "res://.godot/imported/Journal_Placeholder.jpeg-0198d3f78ec943daaa52a398a1aba17a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vht65"]
+load_path = "res://.godot/imported/Deer_Placeholder.png-019aa0c181e7c35beb447fad72546e73.ctex"
+
+[node name="Node2D" type="Node2D" unique_id=1462901952]
+script = SubResource("GDScript_jvyjd")
+
+[node name="Control" type="Control" parent="." unique_id=537601810]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1020.56256
+offset_top = 626.99994
+offset_right = 1060.5625
+offset_bottom = 666.99994
+
+[node name="Label" type="Label" parent="Control" unique_id=753140209]
+layout_mode = 0
+offset_left = -538.56256
+offset_top = -329.99994
+offset_right = -74.56256
+offset_bottom = -211.99994
+theme_override_font_sizes/font_size = 56
+text = "*Insert Name*"
+
+[node name="Label4" type="Label" parent="Control" unique_id=18562037]
+layout_mode = 0
+offset_left = 73.43744
+offset_top = -329.99994
+offset_right = 537.43744
+offset_bottom = -211.99994
+theme_override_font_sizes/font_size = 56
+text = "*Insert Name*"
+
+[node name="Label2" type="Label" parent="Control" unique_id=852466032]
+layout_mode = 0
+offset_left = -538.56256
+offset_top = 159.00006
+offset_right = -85.56256
+offset_bottom = 342.00006
+theme_override_font_sizes/font_size = 56
+text = "*Insert Lore*"
+
+[node name="Label3" type="Label" parent="Control" unique_id=1648631835]
+layout_mode = 0
+offset_left = 92.43744
+offset_top = 159.00006
+offset_right = 545.43744
+offset_bottom = 342.00006
+theme_override_font_sizes/font_size = 56
+text = "*Insert Lore*"
+
+[node name="Button" type="Button" parent="Control" unique_id=341188809]
+layout_mode = 0
+offset_left = -557.56256
+offset_top = -412.99994
+offset_right = -413.29504
+offset_bottom = -318.99994
+scale = Vector2(1.2546139, 1)
+text = "BACK"
+
+[node name="Screenshot20260919At6_53_35Pm" type="Sprite2D" parent="." unique_id=1360147682]
+z_index = -2
+position = Vector2(1020.56256, 627.9999)
+scale = Vector2(4.0277343, 4.6806283)
+texture = SubResource("CompressedTexture2D_xdiwm")
+
+[node name="DeerPlaceholder" type="Sprite2D" parent="." unique_id=2019959409]
+position = Vector2(717, 568)
+scale = Vector2(0.3609831, 0.3601134)
+texture = SubResource("CompressedTexture2D_vht65")
+
+[node name="DeerPlaceholder2" type="Sprite2D" parent="." unique_id=1766210700]
+position = Vector2(1329, 564)
+scale = Vector2(0.3609831, 0.3601134)
+texture = SubResource("CompressedTexture2D_vht65")
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_back_button_pressed"]

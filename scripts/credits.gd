@@ -20,21 +20,25 @@ Riley Seewer
 
 [font_size=16]Programmers[/font_size]
 [font_size=12]
-Blank
+Abel Saberhagen
+Joshua Licari
+Preston Beckwith
 [/font_size]
 
 
 
 [font_size=16]Artists[/font_size]
 [font_size=12]
-Blank
+Caroline Bruner
+Riley Seewer
 [/font_size]
 
 
 
 [font_size=16]Musicians[/font_size]
 [font_size=12]
-Blank
+Janet Provitera
+Rachel Finegan
 [/font_size]
 
 

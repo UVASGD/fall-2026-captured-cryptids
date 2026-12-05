@@ -111,3 +111,11 @@ texture = SubResource("CompressedTexture2D_1qwms")
 stream = ExtResource("9_1qwms")
 volume_db = 10.947
 autoplay = true
+
+[node name="EndFadeLayer" type="CanvasLayer" parent="." unique_id=115170617]
+layer = 100
+
+[node name="EndFadeRect" type="ColorRect" parent="EndFadeLayer" unique_id=1307455932]
+offset_right = 253.0
+offset_bottom = 141.0
+color = Color(0, 0, 0, 0)

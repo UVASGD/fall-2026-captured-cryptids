@@ -12,7 +12,7 @@ var film_remaining := 24:
 		film_changed.emit(film_remaining, max_film)
 
 func can_take_photo() -> bool:
-	return film_remaining > 0
+	return sandbox_mode or film_remaining > 0
 
 func use_film() -> void:
 	film_remaining -= 1
@@ -229,6 +229,7 @@ func _sync_scene_tree_pause() -> void:
 func reset_state() -> void:
 	camera_battery = 100
 	max_film = 24
+	film_remaining = max_film
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false

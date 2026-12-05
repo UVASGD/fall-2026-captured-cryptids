@@ -29,9 +29,11 @@ func _process(_delta: float) -> void:
 		$DepletionDebug.text = "%.1f" % $DepletionTimer.time_left
 
 func update_battery_display() -> void:
+	if GameManager.sandbox_mode:
+		battery = 100
 	battery_state = ceili(battery / 25.0)
 	texture = battery_textures[battery_state]
-	$BatteryPercent.text = str(battery) + "%"
+	$BatteryPercent.text = "∞" if GameManager.sandbox_mode else str(battery) + "%"
 	
 func depletionTimer() -> void:
 	$DepletionTimer.wait_time = battery_timer

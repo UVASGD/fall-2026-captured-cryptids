@@ -17,3 +17,11 @@ offset_bottom = 179.0
 bbcode_enabled = true
 text = "Captured Cryptids"
 fit_content = true
+
+[node name="FastForward" type="Label" parent="." unique_id=2021038018]
+offset_left = 183.0
+offset_top = 126.0
+offset_right = 287.0
+offset_bottom = 136.0
+scale = Vector2(0.5, 0.5)
+text = "Hold Space to Fast Forward"

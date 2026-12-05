@@ -323,3 +323,6 @@ func start_spawn() -> void:
 		# Spawn Artifact parameters: Artifact Name, x, y
 		spawn_artifact("AudioRecorder", 0, 0)
 		spawn_artifact("Polaroid", 25, 0)
+		spawn_artifact("BearCan", 50, 0)
+		spawn_artifact("Lighter", 75, 0)
+		spawn_artifact("Map", 100, 0)

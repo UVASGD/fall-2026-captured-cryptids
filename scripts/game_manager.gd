@@ -230,6 +230,9 @@ func reset_state() -> void:
 	camera_battery = 100
 	max_film = 24
 	film_remaining = max_film
+	recorded_cryptids.clear()
+	recorded_creatures.clear()
+	
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false

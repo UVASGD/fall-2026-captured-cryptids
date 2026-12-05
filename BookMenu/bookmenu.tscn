@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b54h7106pdo2l" path="res://BookMenu/bookmenu.gd" id="1_am6ud"]
 [ext_resource type="Texture2D" uid="uid://dhyj2ixkvaj72" path="res://BookMenu/Journal_Placeholder.jpeg" id="2_op5li"]
-[ext_resource type="Texture2D" uid="uid://dmsgc8sogbnpg" path="res://BookMenu/Deer_Placeholder.png" id="3_kk17l"]
 [ext_resource type="Texture2D" uid="uid://crc1fcuqn1ux4" path="res://BookMenu/AnimalPlaceholder.jpg" id="4_ma4mm"]
 [ext_resource type="Texture2D" uid="uid://bmtulqo7s0ve4" path="res://assets/art/ui/back.png" id="5_22rja"]
+[ext_resource type="Texture2D" uid="uid://kaadotq1jujw" path="res://assets/art/ui/Sprite-0003.png" id="6_22rja"]
 [ext_resource type="Texture2D" uid="uid://bh0yher3sqi71" path="res://BookMenu/images (2).jpeg" id="6_ocmi6"]
 [ext_resource type="Texture2D" uid="uid://dogyfi7di0xsg" path="res://assets/art/creatures/deer/deer_regular_0000.png" id="6_rgyj1"]
 [ext_resource type="Texture2D" uid="uid://bpgp8rt62i6bs" path="res://assets/art/ui/next.png" id="6_v1cdq"]
@@ -24,6 +24,11 @@
 [ext_resource type="Texture2D" uid="uid://ur4yy7mt11hv" path="res://assets/art/ui/Button.png" id="12_btn"]
 [ext_resource type="Texture2D" uid="uid://c4njbn0ri481d" path="res://assets/art/ui/ButtonHover.png" id="13_btnh"]
 [ext_resource type="Texture2D" uid="uid://bj4nmrlesr6ga" path="res://assets/art/creatures/blackwalnut-cryptid/BlackWalnutFake_0007.png" id="14_tl2rb"]
+[ext_resource type="Script" uid="uid://cjjnxrxkb5vrg" path="res://BookMenu/journal_creature.gd" id="20_jcre"]
+[ext_resource type="SpriteFrames" uid="uid://cytfkh5j2e3dg" path="res://assets/resources/blackwalnut_animations.tres" id="21_blackwalnut"]
+[ext_resource type="SpriteFrames" uid="uid://c8b20pdmkotbg" path="res://assets/resources/deer_animations.tres" id="21_deer"]
+[ext_resource type="SpriteFrames" uid="uid://chkf5vfw64vfr" path="res://assets/resources/owl_animations.tres" id="21_owl"]
+[ext_resource type="SpriteFrames" path="res://assets/resources/palemoth_animations.tres" id="21_palemoth"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_orrf5"]
 atlas = ExtResource("8_qih02")
@@ -34,10 +39,6 @@ margin = Rect2(8, 8, 13, 13)
 atlas = ExtResource("10_c6xvj")
 region = Rect2(480.0589, -0.24482441, 48.082764, 48.301632)
 margin = Rect2(8, 8, 13, 13)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_owlpg"]
-atlas = ExtResource("10_c6xvj")
-region = Rect2(48, 0, 48, 48)
 
 [node name="Journal" type="Node2D" unique_id=2056271101]
 scale = Vector2(0.125, 0.125)
@@ -87,6 +88,16 @@ offset_right = 484.0
 offset_bottom = 220.0
 scale = Vector2(2.723559, 2.5487907)
 texture_normal = ExtResource("5_22rja")
+
+[node name="GreyBackground1" type="Sprite2D" parent="PageTraversal" unique_id=2021954091]
+position = Vector2(712, 568.75)
+scale = Vector2(4.74, 5.278571)
+texture = ExtResource("6_22rja")
+
+[node name="GreyBackground2" type="Sprite2D" parent="PageTraversal" unique_id=1853362810]
+position = Vector2(1311.999, 568)
+scale = Vector2(4.74, 5.278571)
+texture = ExtResource("6_22rja")
 
 [node name="Next" type="TextureButton" parent="PageTraversal" unique_id=1436267025]
 layout_mode = 0
@@ -292,7 +303,7 @@ offset_top = -329.99994
 offset_right = -74.56256
 offset_bottom = -211.99994
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Deer"
 
 [node name="Label4" type="Label" parent="AnimalPage1" unique_id=450195385]
 layout_mode = 0
@@ -328,17 +339,21 @@ offset_top = -6.1035156e-05
 offset_right = 40.00006
 offset_bottom = 39.99994
 
-[node name="DeerPlaceholder" type="Sprite2D" parent="AnimalPage1/ShowImage1" unique_id=2025114548]
+[node name="DeerRegular" type="AnimatedSprite2D" parent="AnimalPage1/ShowImage1" unique_id=854928447]
 texture_filter = 1
-position = Vector2(-311.56, -41)
-scale = Vector2(4.2, 4.2)
-texture = ExtResource("8_3d0a2")
+position = Vector2(-331.57648, -47.99987)
+scale = Vector2(4.749999, 4.75)
+sprite_frames = ExtResource("21_deer")
+animation = &"normal"
+script = ExtResource("20_jcre")
 
-[node name="DeerPlaceholder2" type="Sprite2D" parent="AnimalPage1/ShowImage1" unique_id=1669671104]
-visible = false
-position = Vector2(307.43738, -42.999886)
-scale = Vector2(0.31758833, 0.370983)
-texture = ExtResource("3_kk17l")
+[node name="DeerCryptid" type="AnimatedSprite2D" parent="AnimalPage1/ShowImage1" unique_id=2025114548]
+texture_filter = 1
+position = Vector2(275.43738, -50.99987)
+scale = Vector2(4.6555557, 4.6555557)
+sprite_frames = ExtResource("21_deer")
+animation = &"cryptid"
+script = ExtResource("20_jcre")
 
 [node name="AnimalPage2" type="Control" parent="." unique_id=1993627855]
 visible = false
@@ -390,17 +405,21 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage2/ShowImage2" unique_id=986861407]
-visible = false
-position = Vector2(-758.5625, -681)
-scale = Vector2(0.88235307, 0.6666667)
-texture = ExtResource("4_ma4mm")
-
-[node name="AnimalPlaceholder" type="Sprite2D" parent="AnimalPage2/ShowImage2" unique_id=201067088]
+[node name="OwlRegular" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=201067088]
 texture_filter = 1
-position = Vector2(-1333.56, -667)
-scale = Vector2(7, 7)
-texture = SubResource("AtlasTexture_owlpg")
+position = Vector2(-1329.603, -684.04047)
+scale = Vector2(6.8778324, 6.857373)
+sprite_frames = ExtResource("21_owl")
+animation = &"normal"
+script = ExtResource("20_jcre")
+
+[node name="OwlCryptid" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=986861407]
+texture_filter = 1
+position = Vector2(-729.6028, -684.04047)
+scale = Vector2(6.8778324, 6.857373)
+sprite_frames = ExtResource("21_owl")
+animation = &"cryptid"
+script = ExtResource("20_jcre")
 
 [node name="AnimalPage3" type="Control" parent="." unique_id=2045009200]
 visible = false
@@ -452,11 +471,21 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage3/ShowImage3" unique_id=1958272218]
+[node name="PalemothRegular" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=1958272218]
 texture_filter = 1
-position = Vector2(-1333.56, -667)
-scale = Vector2(6.8, 6.8)
-texture = ExtResource("10_4aom0")
+position = Vector2(-1330.56, -693.00006)
+scale = Vector2(7.4400196, 7.4400196)
+sprite_frames = ExtResource("21_palemoth")
+animation = &"normal"
+script = ExtResource("20_jcre")
+
+[node name="PalemothCryptid" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=110141838]
+texture_filter = 1
+position = Vector2(-730.55994, -693.00006)
+scale = Vector2(7.4400196, 7.4400196)
+sprite_frames = ExtResource("21_palemoth")
+animation = &"cryptid"
+script = ExtResource("20_jcre")
 
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
 visible = false
@@ -508,14 +537,23 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage4/ShowImage4" unique_id=1653714368]
+[node name="BlackwalnutRegular" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1653714368]
 texture_filter = 1
-position = Vector2(-1333.56, -667)
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("14_tl2rb")
+position = Vector2(-1330.5625, -677.00006)
+scale = Vector2(2.5639527, 2.5639527)
+sprite_frames = ExtResource("21_blackwalnut")
+animation = &"normal"
+script = ExtResource("20_jcre")
+
+[node name="BlackwalnutCryptid" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1458526193]
+texture_filter = 1
+position = Vector2(-730.5625, -677)
+scale = Vector2(2.5579946, 2.5579946)
+sprite_frames = ExtResource("21_blackwalnut")
+animation = &"cryptid"
+script = ExtResource("20_jcre")
 
 [node name="AnimalPage5" type="Control" parent="." unique_id=1768465902]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -565,7 +603,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage5/ShowImage5" unique_id=285870079]
-position = Vector2(-1000.2333, -1063.4493)
+position = Vector2(-1282.5625, -661)
 texture = ExtResource("4_ma4mm")
 
 [node name="AnimalPlaceholder" type="Sprite2D" parent="AnimalPage5/ShowImage5" unique_id=990898231]

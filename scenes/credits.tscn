@@ -2,6 +2,58 @@
 
 [ext_resource type="Script" uid="uid://dq1ru0b4staao" path="res://scripts/credits.gd" id="1_0bpdh"]
 
+[sub_resource type="Animation" id="Animation_oa1go"]
+resource_name = "MenuFades"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tbmy8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jk1qb"]
+resource_name = "ReverseMenuFadees"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0bpdh"]
+_data = {
+&"MenuFades": SubResource("Animation_oa1go"),
+&"RESET": SubResource("Animation_tbmy8"),
+&"ReverseMenuFadees": SubResource("Animation_jk1qb")
+}
+
 [node name="AbsoluteCinema" type="Node2D" unique_id=223067396]
 script = ExtResource("1_0bpdh")
 
@@ -19,9 +71,19 @@ text = "Captured Cryptids"
 fit_content = true
 
 [node name="FastForward" type="Label" parent="." unique_id=2021038018]
+modulate = Color(1, 1, 1, 0.54509807)
 offset_left = 183.0
 offset_top = 126.0
 offset_right = 287.0
 offset_bottom = 136.0
 scale = Vector2(0.5, 0.5)
 text = "Hold Space to Fast Forward"
+
+[node name="Fade" type="ColorRect" parent="." unique_id=77256964]
+offset_right = 240.0
+offset_bottom = 135.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MenuFades" type="AnimationPlayer" parent="Fade" unique_id=1891625983]
+libraries/ = SubResource("AnimationLibrary_0bpdh")

@@ -7,6 +7,8 @@ var tween: Tween
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var animation = $Fade/MenuFades
+	$Fade.modulate = "ffffff00"
 	credits.text = """[center]
 [font_size=25]Captured Cryptids[/font_size]
 
@@ -22,8 +24,11 @@ Riley Seewer
 [font_size=16]Programmers[/font_size]
 [font_size=12]
 Adam Khalil
+Enoch Tan
 Joshua Licari
+Mike Villanueva
 Preston Beckwith
+Sydney McClellan
 [/font_size]
 
 
@@ -31,7 +36,9 @@ Preston Beckwith
 [font_size=16]Artists[/font_size]
 [font_size=12]
 Caroline Bruner
+Mike Villanueva
 Riley Seewer
+Sydney McClellan
 [/font_size]
 
 
@@ -46,13 +53,13 @@ Rachel Finegan
 
 [font_size=16]Writers[/font_size]
 [font_size=12]
-Blank
+Octavia Miller
 [/font_size]
 
 
-
+[font_size=16]
 Thank you for playing!
-
+[/font_size]
 [/center]"""
 
 	await get_tree().process_frame
@@ -64,6 +71,9 @@ Thank you for playing!
 	tween = create_tween()
 	tween.tween_property(credits, "position:y", end_y, duration)
 	await tween.finished
+	
+	animation.play("ReverseMenuFadees")
+	await animation.animation_finished
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

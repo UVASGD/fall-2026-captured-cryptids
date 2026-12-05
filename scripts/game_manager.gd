@@ -4,15 +4,12 @@ extends Node
 ## UI scripts request changes here; no scene is allowed to set state flags directly.
 
 signal film_changed(remaining: int, max_film: int)
-signal out_of_resources
 
 var max_film := 24
 var film_remaining := 24:
 	set(value):
 		film_remaining = clampi(value, 0, max_film)
 		film_changed.emit(film_remaining, max_film)
-		_check_end_condition()
-
 
 func can_take_photo() -> bool:
 	return film_remaining > 0
@@ -35,18 +32,13 @@ const ARTIFACT_SCENE: PackedScene = preload("res://scenes/artifact.tscn")
 # Global camera progress
 var pictures_taken: int = 0
 var pictures_remaining: int = 10
-var camera_battery: int = 100:
-	set(value):
-		camera_battery = clampi(value, 0, 100)
-		_check_end_condition()
-
+var camera_battery: int = 100
 
 # Global journal progress
 var recorded_cryptids: Array = []
 var recorded_creatures: Array = []
 var cryptids_taken: int = 0
 var creatures_taken: int = 0
-var _ending_triggered := false
 
 var _journal_open := false
 var _journal_transitioning := false
@@ -123,19 +115,8 @@ func is_camera_transitioning() -> bool:
 func is_camera_closeup_active() -> bool:
 	return _camera_closeup_active
 
-# Update your existing function to include _ending_triggered
 func is_gameplay_input_locked() -> bool:
-	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning or _ending_triggered
-
-# Add this helper function right below your setters
-func _check_end_condition() -> void:
-	if _ending_triggered:
-		return
-		
-	if film_remaining <= 0 or camera_battery <= 0:
-		_ending_triggered = true
-		out_of_resources.emit()
-		state_changed.emit()
+	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning
 
 func can_capture_with_camera() -> bool:
 	return _camera_open and not is_gameplay_input_locked()

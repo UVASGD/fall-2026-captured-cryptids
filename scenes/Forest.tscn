@@ -205,6 +205,7 @@ libraries/ = SubResource("AnimationLibrary_u7iwk")
 stream = ExtResource("9_1qwms")
 volume_db = 10.947
 autoplay = true
+<<<<<<< HEAD
 bus = &"Music"
 
 [connection signal="animation_finished" from="Fades/LoadingBackground/LoadingFade" to="." method="_on_loading_fade_animation_finished"]
@@ -216,3 +217,5 @@ layer = 100
 offset_right = 253.0
 offset_bottom = 141.0
 color = Color(0, 0, 0, 0)
+=======
+>>>>>>> parent of c27108a (Fade out when no film/battery)

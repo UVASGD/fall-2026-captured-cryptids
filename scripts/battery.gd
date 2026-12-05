@@ -34,6 +34,8 @@ func update_battery_display() -> void:
 	battery_state = ceili(battery / 25.0)
 	texture = battery_textures[battery_state]
 	$BatteryPercent.text = "∞" if GameManager.sandbox_mode else str(battery) + "%"
+	# The pixel font squeezes ∞ into one narrow character cell, so widen it.
+	$BatteryPercent.scale.x = 2.0 if GameManager.sandbox_mode else 1.0
 	
 func depletionTimer() -> void:
 	$DepletionTimer.wait_time = battery_timer

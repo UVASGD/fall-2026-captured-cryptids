@@ -39,6 +39,7 @@ Caroline Bruner
 Mike Villanueva
 Riley Seewer
 Sydney McClellan
+Wendy Lopez-Ferrufino
 [/font_size]
 
 

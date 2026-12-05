@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgsqvfd03lx7y"
-path="res://.godot/imported/RightArrow_placeholder.jpeg-57557bb61e95e8248d596f0e94aa507d.ctex"
+uid="uid://dln4tum1byu6g"
+path="res://.godot/imported/JournalBackground.png-993978ce44cd8067bb3b577e430ba37d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://BookMenu/RightArrow_placeholder.jpeg"
-dest_files=["res://.godot/imported/RightArrow_placeholder.jpeg-57557bb61e95e8248d596f0e94aa507d.ctex"]
+source_file="res://assets/art/ui/JournalBackground.png"
+dest_files=["res://.godot/imported/JournalBackground.png-993978ce44cd8067bb3b577e430ba37d.ctex"]
 
 [params]
 

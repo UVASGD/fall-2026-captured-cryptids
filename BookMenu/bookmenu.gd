@@ -15,7 +15,7 @@ const PAGE_CREATURES := {
 var current_page := -1
 var pages: Array[Control] = []
 
-@onready var journal_placeholder: Sprite2D = $JournalPlaceholder
+@onready var journal_background: Sprite2D = $JournalBackground
 @onready var table_of_contents: Control = $TableOfContents
 @onready var page_traversal: Control = $PageTraversal
 @onready var previous_button: BaseButton = $PageTraversal/Before
@@ -28,7 +28,7 @@ func _ready() -> void:
 		$ArtifactPage1, $ArtifactPage2, $ArtifactPage3,
 		$ArtifactPage4, $ArtifactPage5, $ArtifactPage6,
 	])
-	journal_placeholder.show()
+	journal_background.show()
 	show_table_of_contents()
 
 func show_table_of_contents() -> void:

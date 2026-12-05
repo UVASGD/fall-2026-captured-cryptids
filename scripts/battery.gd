@@ -25,6 +25,7 @@ func _ready() -> void:
 		update_battery_display()
 
 func _process(_delta: float) -> void:
+	GameManager.camera_battery = battery
 	if $DepletionDebug.visible != false:
 		$DepletionDebug.text = "%.1f" % $DepletionTimer.time_left
 

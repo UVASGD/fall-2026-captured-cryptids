@@ -79,9 +79,9 @@ _data = {
 [node name="GameRoot" type="Node2D" unique_id=1296171585]
 script = ExtResource("1_e0x3u")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1077833070]
+[node name="Shaders" type="CanvasLayer" parent="." unique_id=1077833070]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=406696424]
+[node name="ColorRect" type="ColorRect" parent="Shaders" unique_id=406696424]
 material = SubResource("ShaderMaterial_u7iwk")
 custom_minimum_size = Vector2(240, 135)
 anchors_preset = 15

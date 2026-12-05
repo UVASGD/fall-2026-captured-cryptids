@@ -16,17 +16,14 @@ var battery_textures: Array[Texture2D] = [
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_battery_display()
-<<<<<<< HEAD
 	if GameManager.sandbox_mode:
 		return
-	
-=======
->>>>>>> parent of c27108a (Fade out when no film/battery)
 	while battery > 0:
 		await depletionTimer()
 		battery = maxi(battery - battery_depletion, 0)
 		update_battery_display()
-
+	GameManager.camera_battery = 0;
+	
 func _process(_delta: float) -> void:
 	if $DepletionDebug.visible != false:
 		$DepletionDebug.text = "%.1f" % $DepletionTimer.time_left

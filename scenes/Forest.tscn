@@ -201,6 +201,11 @@ metadata/_edit_use_anchors_ = true
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_u7iwk")
 
+[node name="EndingFade" type="ColorRect" parent="Fades" unique_id=1203469761]
+offset_right = 242.0
+offset_bottom = 135.0
+color = Color(0, 0, 0, 0)
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=316929755]
 stream = ExtResource("9_1qwms")
 volume_db = 10.947

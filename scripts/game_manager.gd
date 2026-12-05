@@ -4,12 +4,15 @@ extends Node
 ## UI scripts request changes here; no scene is allowed to set state flags directly.
 
 signal film_changed(remaining: int, max_film: int)
+signal out_of_resources 
 
 var max_film := 24
 var film_remaining := 24:
 	set(value):
 		film_remaining = clampi(value, 0, max_film)
 		film_changed.emit(film_remaining, max_film)
+		_check_end_condition() 
+
 
 func can_take_photo() -> bool:
 	return film_remaining > 0
@@ -32,7 +35,11 @@ const ARTIFACT_SCENE: PackedScene = preload("res://scenes/artifact.tscn")
 # Global camera progress
 var pictures_taken: int = 0
 var pictures_remaining: int = 10
-var camera_battery: int = 100
+var camera_battery: int = 100:
+	set(value):
+		camera_battery = clampi(value, 0, 100)
+		_check_end_condition()
+
 
 # Global journal progress
 var recorded_cryptids: Array = []
@@ -48,6 +55,8 @@ var _camera_open := false
 var _camera_transitioning := false
 var _camera_closeup_active := false
 var _is_loading := false
+var _ending_triggered := false
+
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -93,6 +102,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("camera"):
 		request_toggle_camera()
 		get_viewport().set_input_as_handled()
+
+func _check_end_condition() -> void:
+	if _ending_triggered or sandbox_mode:
+		return
+	if film_remaining <= 0 or camera_battery <= 0:
+		_ending_triggered = true
+		out_of_resources.emit()
+		state_changed.emit()
+
 
 func is_journal_open() -> bool:
 	return _journal_open
@@ -227,8 +245,10 @@ func _sync_scene_tree_pause() -> void:
 	get_tree().paused = _pause_open or _journal_open
 
 func reset_state() -> void:
+	_ending_triggered = false 
 	camera_battery = 100
 	max_film = 24
+	film_remaining = max_film 
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false

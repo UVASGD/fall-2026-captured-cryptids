@@ -13,7 +13,7 @@ config_version=5
 config/name="Captured Cryptids"
 run/main_scene="uid://bxstqc3q6ca4n"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://ImageGreen.svg"
 
 [autoload]
 

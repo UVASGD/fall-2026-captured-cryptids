@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diooxjdwneuij"
-path="res://.godot/imported/MiniMap.png-70ed56df6c7b4e52aff7b474f3da9ac1.ctex"
+path="res://.godot/imported/MiniMap.png-06819ca4a7564ab23fd927679b8ebc66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/mini artifacts/MiniMap.png"
-dest_files=["res://.godot/imported/MiniMap.png-70ed56df6c7b4e52aff7b474f3da9ac1.ctex"]
+source_file="res://assets/art/miniartifacts/MiniMap.png"
+dest_files=["res://.godot/imported/MiniMap.png-06819ca4a7564ab23fd927679b8ebc66.ctex"]
 
 [params]
 

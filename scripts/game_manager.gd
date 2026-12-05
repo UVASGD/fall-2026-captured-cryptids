@@ -37,6 +37,7 @@ var camera_battery: int = 100
 # Global journal progress
 var recorded_cryptids: Array = []
 var recorded_creatures: Array = []
+var recorded_artifacts: Array = []
 var cryptids_taken: int = 0
 var creatures_taken: int = 0
 
@@ -117,6 +118,9 @@ func is_camera_closeup_active() -> bool:
 
 func is_gameplay_input_locked() -> bool:
 	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning
+
+func is_loading() -> bool:
+	return _is_loading
 
 func can_capture_with_camera() -> bool:
 	return _camera_open and not is_gameplay_input_locked()
@@ -232,6 +236,7 @@ func reset_state() -> void:
 	film_remaining = max_film
 	recorded_cryptids.clear()
 	recorded_creatures.clear()
+	recorded_artifacts.clear()
 	
 	sandbox_mode = false
 	_pause_open = false
@@ -304,11 +309,22 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 	if root == null:
 		return null
 	
-	var sprite_path := "res://assets/art/artifacts/" + artifact_name + ".png"
+	var sprite_path := "res://assets/art/miniartifacts/Mini" + artifact_name + ".png"
 	var artifact: Artifact = ARTIFACT_SCENE.instantiate()
 	artifact.artifact_name = artifact_name
 	artifact.texture = load(sprite_path)
 	artifact.position = Vector2(x, y)
+	
+	# Hardcoded Click Hitboxes:
+	var rectangle_x: float
+	var rectangle_y: float
+	if artifact_name == "Lighter":
+		rectangle_x = 2.5
+		rectangle_y = 3.75
+	else:
+		rectangle_x = 5.0
+		rectangle_y = 5.0
+	artifact.collision_size = Vector2(rectangle_x, rectangle_y)
 	
 	root.add_child(artifact)
 	return artifact

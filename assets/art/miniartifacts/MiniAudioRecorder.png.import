@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d8wavg1xxxm2"
-path="res://.godot/imported/MiniLighter.png-727ee88a55de0fb8017c10c637e80c6d.ctex"
+uid="uid://cm02htdte612k"
+path="res://.godot/imported/MiniAudioRecorder.png-c2a632e136534b95e71512dc339aee6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/mini artifacts/MiniLighter.png"
-dest_files=["res://.godot/imported/MiniLighter.png-727ee88a55de0fb8017c10c637e80c6d.ctex"]
+source_file="res://assets/art/miniartifacts/MiniAudioRecorder.png"
+dest_files=["res://.godot/imported/MiniAudioRecorder.png-c2a632e136534b95e71512dc339aee6e.ctex"]
 
 [params]
 

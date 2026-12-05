@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var scrollspeed: float = 25.0
+var tween: Tween
 
 @onready var credits: RichTextLabel = $CreditsRoll
 
@@ -20,7 +21,7 @@ Riley Seewer
 
 [font_size=16]Programmers[/font_size]
 [font_size=12]
-Abel Saberhagen
+Adam Khalil
 Joshua Licari
 Preston Beckwith
 [/font_size]
@@ -60,12 +61,14 @@ Thank you for playing!
 	credits.position.y = screen_h
 	var end_y = -credits.size.y
 	var duration = (screen_h - end_y) / scrollspeed
-	
-	var tween = create_tween()
+	tween = create_tween()
 	tween.tween_property(credits, "position:y", end_y, duration)
 	await tween.finished
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if tween == null or not tween.is_valid():
+		return
+	var fast := Input.is_action_pressed("ui_accept") or Input.is_action_pressed("ui_down")
+	tween.set_speed_scale(4.0 if fast else 1.0)

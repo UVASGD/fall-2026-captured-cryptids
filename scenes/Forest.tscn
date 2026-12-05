@@ -10,7 +10,9 @@
 [ext_resource type="AudioStream" uid="uid://dxm8x6yep3hk1" path="res://assets/audio/NormalSoundingCCLevel.wav" id="9_1qwms"]
 [ext_resource type="Shader" uid="uid://cmpxwnaob4pl7" path="res://shaders/crt.gdshader" id="11_2qkej"]
 [ext_resource type="Shader" uid="uid://bmmwhmrjde04w" path="res://scenes/Forest.gdshader" id="11_f7c5t"]
+[ext_resource type="Texture2D" uid="uid://b5qm586plfast" path="res://assets/art/creatures/background/superbackground_cc.png" id="11_vatuu"]
 [ext_resource type="Texture2D" uid="uid://s3vbqxxh1mpw" path="res://assets/art/creatures/background/BG_Draft_1_Top_Layer.png" id="12_hpon2"]
+[ext_resource type="Texture2D" uid="uid://bdoafcsq8ra6n" path="res://assets/art/creatures/background/foreground_cc.png" id="12_vfsgj"]
 [ext_resource type="PackedScene" uid="uid://dijtpgj3j3r2n" path="res://scenes/main_camera.tscn" id="75_c8yhr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u7iwk"]
@@ -162,6 +164,10 @@ scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(480, 0)
 repeat_times = 10
 
+[node name="SuperBackgroundLayer_thisiscoloring" type="Sprite2D" parent="Main Background/Parallax2D2" unique_id=48715649]
+position = Vector2(-1, 31)
+texture = ExtResource("11_vatuu")
+
 [node name="BackgroundLayer" type="Sprite2D" parent="Main Background/Parallax2D2" unique_id=1693913146]
 modulate = Color(0.5, 0.5, 0.5, 1)
 scale = Vector2(0.5, 0.5)
@@ -170,6 +176,9 @@ texture = ExtResource("12_hpon2")
 [node name="Parallax2D" type="Parallax2D" parent="Main Background" unique_id=2139034097]
 repeat_size = Vector2(960, 0)
 repeat_times = 10
+
+[node name="ForegroundGrass_thisiscoloring" type="Sprite2D" parent="Main Background/Parallax2D" unique_id=1086839016]
+texture = ExtResource("12_vfsgj")
 
 [node name="ForegroundLayer" type="Sprite2D" parent="Main Background/Parallax2D" unique_id=1815421001]
 texture = SubResource("CompressedTexture2D_1qwms")

@@ -164,7 +164,7 @@ light_mask = 0
 scale = Vector2(1.2, 1.2)
 scroll_scale = Vector2(0.5, 0.5)
 scroll_offset = Vector2(0, 6.5)
-repeat_size = Vector2(395, 0)
+repeat_size = Vector2(400, 0)
 repeat_times = 10
 
 [node name="SuperBackgroundLayer_thisiscoloring" type="Sprite2D" parent="Main Background/Parallax2D2" unique_id=48715649]

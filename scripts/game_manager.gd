@@ -120,7 +120,7 @@ func is_camera_closeup_active() -> bool:
 	return _camera_closeup_active
 
 func is_gameplay_input_locked() -> bool:
-	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning
+	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning or _popup_open or _is_loading
 
 func is_loading() -> bool:
 	return _is_loading
@@ -250,6 +250,7 @@ func reset_state() -> void:
 	_camera_transitioning = false
 	_camera_closeup_active = false
 	_is_loading = false
+	_popup_open = false
 	get_tree().paused = false
 	state_changed.emit()
 	

@@ -12,9 +12,10 @@ func _ready():
 	$AudioStreamPlayer.play()
 	$Fades/LoadingBackground/LoadingFade.play("LoadingFade")
 	
-	if not GameManager.sandbox_mode:
-		return
-	create_popup("Controls")
+	if GameManager.sandbox_mode:
+		create_popup("Controls")
+	else:
+		create_popup("Opening")
 
 func loading_text() -> void:
 	var dots := 0

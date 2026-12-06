@@ -3,12 +3,18 @@ extends Node2D
 @onready var audio_stream_player: AudioStreamPlayer = $%AudioStreamPlayer
 var has_played: bool = false
 
+const POPUP_SCENE: PackedScene = preload("res://scenes/popup.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	loading_text()
 	await GameManager.start_spawn()
 	$AudioStreamPlayer.play()
 	$Fades/LoadingBackground/LoadingFade.play("LoadingFade")
+	
+	if not GameManager.sandbox_mode:
+		return
+	create_popup("Controls")
 
 func loading_text() -> void:
 	var dots := 0
@@ -30,3 +36,9 @@ func _process(delta: float) -> void:
 func _on_loading_fade_animation_finished(anim_name: StringName) -> void:
 	$Fades/LoadingBackground.visible = false
 	GameManager.set_loading(false)
+
+func create_popup(popup_title: String) -> void:
+	var popup: PopUp = POPUP_SCENE.instantiate()
+	popup.title = popup_title
+	
+	$PopUps.add_child(popup)

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cpbafqbce6y56"]
+
+[ext_resource type="Script" uid="uid://ckyu0cm87n7k2" path="res://scripts/ui/popup.gd" id="1_4ebxx"]
+
+[sub_resource type="Animation" id="Animation_4ebxx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cpc1a"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gxv0h"]
+_data = {
+&"RESET": SubResource("Animation_4ebxx"),
+&"close": SubResource("Animation_cpc1a")
+}
+
+[node name="Border" type="Panel" unique_id=721501111]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.5
+offset_top = -40.5
+offset_right = 76.5
+offset_bottom = 40.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(76.4, 40.5)
+script = ExtResource("1_4ebxx")
+
+[node name="Title" type="Label" parent="." unique_id=192505591]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 5.0
+offset_right = 97.0
+offset_bottom = 15.0
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="." unique_id=702834998]
+layout_mode = 0
+offset_left = 7.0000005
+offset_top = 17.0
+offset_right = 222.38463
+offset_bottom = 95.444954
+scale = Vector2(0.65, 0.65)
+text = "A/Right Arrow Keys: Move right
+D/Left Arrow Keys: Move Left
+R Key: Open Camera
+E Key: Open Journal
+Left Click: Take photos/Pick Up
+Esc Key: Pause Menu"
+
+[node name="Exit" type="Label" parent="." unique_id=940692939]
+modulate = Color(1, 1, 1, 0.6666667)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 69.0
+offset_right = 146.0
+offset_bottom = 79.0
+scale = Vector2(0.5, 0.5)
+text = "Click anywhere to close"
+
+[node name="PopupAnimations" type="AnimationPlayer" parent="." unique_id=1921283526]
+libraries/ = SubResource("AnimationLibrary_gxv0h")

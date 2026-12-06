@@ -49,6 +49,7 @@ var _camera_open := false
 var _camera_transitioning := false
 var _camera_closeup_active := false
 var _is_loading := false
+var _popup_open := false
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -66,6 +67,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if scene == null or scene.scene_file_path != "res://scenes/Forest.tscn":
 		return
 	if _is_loading:
+		return
+	if _popup_open:
 		return
 	if not event.is_pressed():
 		return

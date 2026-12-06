@@ -190,6 +190,9 @@ texture = SubResource("CompressedTexture2D_1qwms")
 
 [node name="ArtifactRoot" type="Node2D" parent="Main Background" unique_id=1563899023]
 
+[node name="PopUps" type="CanvasLayer" parent="." unique_id=1626931363]
+layer = 35
+
 [node name="Fades" type="CanvasLayer" parent="." unique_id=1198059180]
 layer = 50
 

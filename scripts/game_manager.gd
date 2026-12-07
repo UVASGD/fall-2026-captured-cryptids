@@ -4,12 +4,17 @@ extends Node
 ## UI scripts request changes here; no scene is allowed to set state flags directly.
 
 signal film_changed(remaining: int, max_film: int)
+signal out_of_resources 
+var _ending_triggered = false
+
 
 var max_film := 24
 var film_remaining := 24:
 	set(value):
 		film_remaining = clampi(value, 0, max_film)
 		film_changed.emit(film_remaining, max_film)
+		_check_end_condition() 
+
 
 func can_take_photo() -> bool:
 	return sandbox_mode or film_remaining > 0
@@ -32,7 +37,11 @@ const ARTIFACT_SCENE: PackedScene = preload("res://scenes/artifact.tscn")
 # Global camera progress
 var pictures_taken: int = 0
 var pictures_remaining: int = 10
-var camera_battery: int = 100
+var camera_battery: int = 100:
+	set(value):
+		camera_battery = clampi(value, 0, 100)
+		_check_end_condition()
+
 
 # Global journal progress
 var recorded_cryptids: Array = []
@@ -51,6 +60,7 @@ var _camera_closeup_active := false
 var _is_loading := false
 var _popup_open := false
 
+
 # Global game settings (controlled by options menu)
 var _static_toggle := true
 var _music_level: float = 1.0
@@ -68,8 +78,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _is_loading:
 		return
-	if _popup_open:
-		return
+
 	if not event.is_pressed():
 		return
 	if event is InputEventKey and event.is_echo():
@@ -98,6 +107,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		request_toggle_camera()
 		get_viewport().set_input_as_handled()
 
+func _check_end_condition() -> void:
+	if _ending_triggered or sandbox_mode:
+		return
+	if film_remaining <= 0 or camera_battery <= 0:
+		_ending_triggered = true
+		out_of_resources.emit()
+		state_changed.emit()
+
+
 func is_journal_open() -> bool:
 	return _journal_open
 
@@ -120,7 +138,7 @@ func is_camera_closeup_active() -> bool:
 	return _camera_closeup_active
 
 func is_gameplay_input_locked() -> bool:
-	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning
+	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning or _popup_open or _is_loading
 
 func is_loading() -> bool:
 	return _is_loading
@@ -234,13 +252,14 @@ func _sync_scene_tree_pause() -> void:
 	get_tree().paused = _pause_open or _journal_open
 
 func reset_state() -> void:
+	_ending_triggered = true # refilling must not fire the ending
 	camera_battery = 100
 	max_film = 24
 	film_remaining = max_film
+	_ending_triggered = false
 	recorded_cryptids.clear()
 	recorded_creatures.clear()
 	recorded_artifacts.clear()
-	
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false
@@ -250,10 +269,11 @@ func reset_state() -> void:
 	_camera_transitioning = false
 	_camera_closeup_active = false
 	_is_loading = false
+	_popup_open = false
 	get_tree().paused = false
 	state_changed.emit()
 	
-func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float) -> Creature:
+func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float, closeup_only: bool = false) -> Creature:
 	var root := get_tree().current_scene.find_child("CreatureRoot", true, false)
 	if root == null:
 		return null
@@ -265,6 +285,9 @@ func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: flo
 	creature.has_closeup_transition = close_up
 	creature.sprite_frames = load(frames_path)
 	creature.position = Vector2(x, y)
+	creature.closeup_only = closeup_only
+	if closeup_only:
+		creature.scale = Vector2(0.5, 0.5) # the close-up is zoomed in
 	
 	# Hardcoded Camera Hitboxes:
 	var hitbox_x: float
@@ -338,21 +361,22 @@ func start_spawn() -> void:
 	_is_loading = true
 	await get_tree().process_frame
 	if sandbox_mode:
-		spawn_creature("deer", false, false, -470.0, 15.0)
-		spawn_creature("deer", true, false, -122.0, 15.0)
-		spawn_creature("palemoth", false, false, -2.0, -1.0)
-		spawn_creature("palemoth", true, false, -0.0, -65.0)
-		spawn_creature("blackwalnut", false, false, 150.0, 0.0)
-		spawn_creature("blackwalnut", true, false, 340.0, 0.0)
-		spawn_creature("mothbush", false, true, 65.0, 20.0)
-		spawn_creature("owl", false, false, -330.0, 25.0)
-		spawn_creature("owl", true, false, 100.0, 25.0)
-		spawn_creature("flytrap", false, false, -530.0, 30.0)
-		spawn_creature("flytrap", true, false, 250.0, 30.0)
-		
+		spawn_creature("deer", false, false, -740.0, 15.0)
+		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
+		spawn_creature("owl", false, false, -470.0, 25.0)
+		spawn_creature("deer", true, false, -365.0, 15.0)
+		spawn_creature("blackwalnut", true, false, 70.0, -8.0)
+		spawn_creature("owl", true, false, -5.0, 25.0)
+		spawn_creature("mothbush", false, true, 150.0, 20.0)
+		spawn_creature("flytrap", false, false, -200.0, 30.0)
+		spawn_creature("flytrap", true, false, -110.0, 30.0)
+		# Pale moths only exist inside the mothbush close-up, either side of the bush.
+		spawn_creature("palemoth", false, false, 122.0, 10.0, true)
+		spawn_creature("palemoth", true, false, 178.0, 10.0, true)
+
 		# Spawn Artifact parameters: Artifact Name, x, y
-		spawn_artifact("AudioRecorder", -277, 32)
-		spawn_artifact("Polaroid", -2, 50)
-		spawn_artifact("BearCan", 400, 38)
-		spawn_artifact("Lighter", 287, 38)
-		spawn_artifact("Map", -222, 5)
+		spawn_artifact("AudioRecorder", 70, 25.0) #
+		spawn_artifact("Polaroid", -635, 25)
+		spawn_artifact("BearCan", -275, 30)
+		spawn_artifact("Lighter", 10, -15) #
+		spawn_artifact("Map", -545, 15)

@@ -29,6 +29,10 @@ var current_state: State = State.ZOOMED_OUT
 		_update_collision()
 
 var base_x: float = 0.0
+## Only visible and capturable inside a close-up (the pale moths).
+var closeup_only: bool = false
+## Set after a close-up capture so nothing else is clicked while zooming back out.
+static var leaving_closeup := false
 var is_captured: bool = false
 var revealed: bool = false
 var normal_path
@@ -54,6 +58,9 @@ func _when_clicked() -> void:
 		record_capture()
 		is_captured = true
 		set_revealed(true)
+		if closeup_only:
+			leaving_closeup = true
+			_leave_closeup()
 		return # Stop here so the camera isn't affected
 
 	# 2. PATH FOR SPECIAL MOTHBUSH (Use the camera transition state machine)
@@ -62,6 +69,10 @@ func _when_clicked() -> void:
 	if !camera: return
 	match current_state:
 		State.ZOOMED_OUT:
+			# Don't zoom in once everything inside has been photographed.
+			var inside := get_tree().get_nodes_in_group("closeup_creatures")
+			if not inside.is_empty() and inside.all(func(c): return c.is_captured):
+				return
 			var zoom_rect: Rect2 = collision_shape.global_transform * collision_shape.shape.get_rect()
 			if camera.transition_to_closeup(zoom_rect):
 				current_state = State.ZOOMED_IN
@@ -74,10 +85,22 @@ func _when_clicked() -> void:
 			is_captured = true
 			current_state = State.CAPTURED
 			
-			# Pause-respecting timers: the exit must not fire while a menu is open.
-			await get_tree().create_timer(0.8, false).timeout
-			while is_inside_tree() and not camera.transition_back_to_hallway():
-				await get_tree().create_timer(0.1, false).timeout
+			_leave_closeup()
+
+func _leave_closeup() -> void:
+	if !camera:
+		camera = get_viewport().get_camera_2d()
+	# Pause-respecting timers: the exit must not fire while a menu is open.
+	await get_tree().create_timer(0.8, false).timeout
+	while is_inside_tree() and not camera.transition_back_to_hallway():
+		await get_tree().create_timer(0.1, false).timeout
+
+func _on_closeup_changed(is_active: bool) -> void:
+	if is_active:
+		return
+	leaving_closeup = false
+	if has_closeup_transition:
+		current_state = State.ZOOMED_OUT # the bush can be entered again
 
 func record_capture() -> void:
 	var list: Array = GameManager.recorded_cryptids if is_cryptid else GameManager.recorded_creatures
@@ -91,11 +114,21 @@ func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam:
 		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)
+	var zoomed: bool = cam != null and cam.get("showing_closeup") == true
+	if closeup_only:
+		visible = zoomed
+	elif not get_tree().get_nodes_in_group("closeup_creatures").is_empty():
+		visible = not zoomed # only the close-up's own creatures show inside it
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	base_x = position.x
+	GameManager.camera_closeup_changed.connect(_on_closeup_changed)
+	leaving_closeup = false
+	if closeup_only:
+		add_to_group("closeup_creatures")
+		visible = false
 
 	collision_shape.shape = collision_shape.shape.duplicate()
 	if collision_size == Vector2.ZERO and sprite_frames:

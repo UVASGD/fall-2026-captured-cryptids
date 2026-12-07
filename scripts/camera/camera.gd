@@ -40,12 +40,18 @@ func _target_creature() -> Creature:
 	if not visible:
 		return null
 	var closeup := GameManager.is_camera_closeup_active()
+	if closeup and Creature.leaving_closeup:
+		return null
+	var has_inside := not get_tree().get_nodes_in_group("closeup_creatures").is_empty()
 	var best: Creature = null
 	var best_distance := INF
 	for creature in overlapped_areas:
 		if not is_instance_valid(creature) or creature.is_captured:
 			continue
-		if closeup and creature.current_state != Creature.State.ZOOMED_IN:
+		if not creature.visible:
+			continue
+		# Inside a close-up, target what lives there; with nothing inside, the zoomed creature.
+		if closeup and not (creature.closeup_only if has_inside else creature.current_state == Creature.State.ZOOMED_IN):
 			continue
 		var distance := global_position.distance_squared_to(creature.collision_shape.global_position)
 		if distance < best_distance:

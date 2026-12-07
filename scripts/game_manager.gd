@@ -252,9 +252,14 @@ func _sync_scene_tree_pause() -> void:
 	get_tree().paused = _pause_open or _journal_open
 
 func reset_state() -> void:
-	_ending_triggered = false 
+	_ending_triggered = true # refilling must not fire the ending
 	camera_battery = 100
 	max_film = 24
+	film_remaining = max_film
+	_ending_triggered = false
+	recorded_cryptids.clear()
+	recorded_creatures.clear()
+	recorded_artifacts.clear()
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false
@@ -268,7 +273,7 @@ func reset_state() -> void:
 	get_tree().paused = false
 	state_changed.emit()
 	
-func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float) -> Creature:
+func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float, closeup_only: bool = false) -> Creature:
 	var root := get_tree().current_scene.find_child("CreatureRoot", true, false)
 	if root == null:
 		return null
@@ -280,6 +285,9 @@ func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: flo
 	creature.has_closeup_transition = close_up
 	creature.sprite_frames = load(frames_path)
 	creature.position = Vector2(x, y)
+	creature.closeup_only = closeup_only
+	if closeup_only:
+		creature.scale = Vector2(0.5, 0.5) # the close-up is zoomed in
 	
 	# Hardcoded Camera Hitboxes:
 	var hitbox_x: float
@@ -354,14 +362,17 @@ func start_spawn() -> void:
 	await get_tree().process_frame
 	if sandbox_mode:
 		spawn_creature("deer", false, false, -740.0, 15.0)
-		spawn_creature("palemoth", false, false, -530.0, -50.0)
 		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
 		spawn_creature("owl", false, false, -470.0, 25.0)
 		spawn_creature("deer", true, false, -365.0, 15.0)
-		spawn_creature("palemoth", true, false, -215.0, 12.0)
 		spawn_creature("blackwalnut", true, false, 70.0, -8.0)
 		spawn_creature("owl", true, false, -5.0, 25.0)
 		spawn_creature("mothbush", false, true, 150.0, 20.0)
+		spawn_creature("flytrap", false, false, -200.0, 30.0)
+		spawn_creature("flytrap", true, false, -110.0, 30.0)
+		# Pale moths only exist inside the mothbush close-up, either side of the bush.
+		spawn_creature("palemoth", false, false, 122.0, 10.0, true)
+		spawn_creature("palemoth", true, false, 178.0, 10.0, true)
 
 		# Spawn Artifact parameters: Artifact Name, x, y
 		spawn_artifact("AudioRecorder", 70, 25.0) #

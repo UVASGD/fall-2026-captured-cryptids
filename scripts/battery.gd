@@ -23,6 +23,8 @@ func _ready() -> void:
 	while battery > 0:
 		await depletionTimer()
 		battery = maxi(battery - battery_depletion, 0)
+		# Shared value drives the music switch and the out-of-battery ending.
+		GameManager.camera_battery = battery
 		update_battery_display()
 
 func _process(_delta: float) -> void:

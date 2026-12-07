@@ -219,6 +219,7 @@ libraries/ = SubResource("AnimationLibrary_u7iwk")
 [node name="EndingFade" type="ColorRect" parent="Fades" unique_id=1203469761]
 offset_right = 242.0
 offset_bottom = 135.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=316929755]

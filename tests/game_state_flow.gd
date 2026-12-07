@@ -3,14 +3,14 @@ extends SceneTree
 const GameManagerScript = preload("res://scripts/game_manager.gd")
 const BookMenuScene = preload("res://BookMenu/bookmenu.tscn")
 const PAGE_NAMES := [
-	"AnimalPage1", "AnimalPage2", "AnimalPage3", "AnimalPage4", "AnimalPage5", "AnimalPage6",
-	"ArtifactPage1", "ArtifactPage2", "ArtifactPage3", "ArtifactPage4", "ArtifactPage5", "ArtifactPage6",
+	"AnimalPage1", "AnimalPage2", "AnimalPage3", "AnimalPage4", "AnimalPage5",
+	"ArtifactPage1", "ArtifactPage2", "ArtifactPage3", "ArtifactPage4", "ArtifactPage5",
 ]
 const CONTENTS_CALLBACKS := [
 	"_on_animal_1_pressed", "_on_animal_2_pressed", "_on_animal_3_pressed",
-	"_on_animal_4_pressed", "_on_animal_5_pressed", "_on_animal_6_pressed",
+	"_on_animal_4_pressed", "_on_animal_5_pressed",
 	"_on_artifacts_1_pressed", "_on_artifacts_2_pressed", "_on_artifacts_3_pressed",
-	"_on_artifacts_4_pressed", "_on_artifacts_5_pressed", "_on_artifacts_6_pressed",
+	"_on_artifacts_4_pressed", "_on_artifacts_5_pressed",
 ]
 
 var _failures := 0

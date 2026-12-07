@@ -686,6 +686,7 @@ animation = &"cryptid"
 script = ExtResource("20_jcre")
 
 [node name="AnimalPage5" type="Control" parent="." unique_id=1768465902]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -782,8 +783,9 @@ offset_bottom = 40.0
 
 [node name="AudioRecorder" type="Sprite2D" parent="ArtifactPage1/ShowImage6" unique_id=1454482340]
 texture_filter = 1
-position = Vector2(741, 640)
-scale = Vector2(6, 6)
+position = Vector2(656.00006, 568)
+rotation = -0.0917422
+scale = Vector2(5.0884256, 5.0884256)
 texture = ExtResource("22_l2uxq")
 
 [node name="ArtifactPage2" type="Control" parent="." unique_id=283130553]
@@ -818,8 +820,9 @@ offset_bottom = 40.0
 
 [node name="Lighter" type="Sprite2D" parent="ArtifactPage2/ShowImage7" unique_id=152099284]
 texture_filter = 1
-position = Vector2(741, 640)
-scale = Vector2(6, 6)
+position = Vector2(648, 552)
+rotation = 0.39494532
+scale = Vector2(4.2586207, 4.2467985)
 texture = ExtResource("23_bspq4")
 
 [node name="ArtifactPage3" type="Control" parent="." unique_id=235009771]
@@ -854,7 +857,7 @@ offset_bottom = 40.0
 
 [node name="BearCan" type="Sprite2D" parent="ArtifactPage3/ShowImage8" unique_id=581385971]
 texture_filter = 1
-position = Vector2(741, 640)
+position = Vector2(648, 568)
 scale = Vector2(6, 6)
 texture = ExtResource("24_nw5fv")
 
@@ -890,12 +893,12 @@ offset_bottom = 40.0
 
 [node name="Polaroid" type="Sprite2D" parent="ArtifactPage4/ShowImage9" unique_id=1080240128]
 texture_filter = 1
-position = Vector2(741, 640)
-scale = Vector2(6, 6)
+position = Vector2(664.00006, 568.00006)
+rotation = -0.12006289
+scale = Vector2(5.3645897, 5.3645897)
 texture = ExtResource("25_y1sv2")
 
 [node name="ArtifactPage5" type="Control" parent="." unique_id=318685284]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -926,8 +929,9 @@ offset_bottom = 40.0
 
 [node name="Map" type="Sprite2D" parent="ArtifactPage5/ShowImage10" unique_id=1472391311]
 texture_filter = 1
-position = Vector2(741, 640)
-scale = Vector2(6, 6)
+position = Vector2(656, 560)
+rotation = -0.20155029
+scale = Vector2(5.2411504, 5.2411504)
 texture = ExtResource("26_ekm86")
 
 [node name="NoInfo" type="Control" parent="." unique_id=1845211074]

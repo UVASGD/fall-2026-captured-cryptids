@@ -3,7 +3,7 @@ extends Node
 const MainCameraScript = preload("res://scripts/camera/main_cam.gd")
 const MainCameraScene = preload("res://scenes/main_camera.tscn")
 const CreatureScene = preload("res://scenes/creature.tscn")
-const MothBushFrames = preload("res://assets/resources/mothbush_normal_animation.tres")
+const MothBushFrames = preload("res://assets/resources/mothbush_animations.tres")
 const ForestScene = preload("res://scenes/Forest.tscn")
 const HallwayTexture = preload("res://assets/art/creatures/background/BG_Draft_1_Top_Layer.png")
 const CloseupTexture = preload("res://assets/art/creatures/background/4_87.png")

@@ -17,6 +17,16 @@ func _ready() -> void:
 	_on_film_changed(GameManager.film_remaining, GameManager.max_film)
 
 func _on_film_changed(remaining: int, max_film: int) -> void:
+	if GameManager.sandbox_mode:
+		_stop_pulse()
+		_set_color(Color.WHITE)
+		text = "[center]∞[/center]"
+		# Widen the narrow pixel-font ∞ to twice the node's own scale, then center
+		# it horizontally on the viewfinder (the parent's x = 0).
+		scale.x = scale.y * 2.0
+		position.x = -size.x * scale.x / 2.0
+		return
+
 	var new_text := "[right]%02d/%02d[/right]" % [remaining, max_film]
 
 	# Color / pulse logic

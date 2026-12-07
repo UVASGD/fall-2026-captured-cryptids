@@ -7,14 +7,15 @@ const LAST_PAGE := 11
 # Add entries here as you add more creatures/artifacts.
 const PAGE_CREATURES := {
 	0: "deer",
-	1: "blackwalnut",
+	1: "owl",
 	2: "palemoth",
+	3: "blackwalnut",
 }
 
 var current_page := -1
 var pages: Array[Control] = []
 
-@onready var journal_placeholder: Sprite2D = $JournalPlaceholder
+@onready var journal_background: Sprite2D = $JournalBackground
 @onready var table_of_contents: Control = $TableOfContents
 @onready var page_traversal: Control = $PageTraversal
 @onready var previous_button: BaseButton = $PageTraversal/Before
@@ -27,7 +28,7 @@ func _ready() -> void:
 		$ArtifactPage1, $ArtifactPage2, $ArtifactPage3,
 		$ArtifactPage4, $ArtifactPage5, $ArtifactPage6,
 	])
-	journal_placeholder.show()
+	journal_background.show()
 	show_table_of_contents()
 
 func show_table_of_contents() -> void:
@@ -52,7 +53,7 @@ func show_page(page_index: int) -> void:
 func _is_page_unlocked(page_index: int) -> bool:
 	if not PAGE_CREATURES.has(page_index):
 		return false
-	return GameManager.recorded_creatures.has(PAGE_CREATURES[page_index])
+	return GameManager.recorded_cryptids.has(PAGE_CREATURES[page_index])
 
 func _hide_all_pages() -> void:
 	for page in pages:

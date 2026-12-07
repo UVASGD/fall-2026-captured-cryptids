@@ -15,7 +15,7 @@ var film_remaining := 24:
 
 
 func can_take_photo() -> bool:
-	return film_remaining > 0
+	return sandbox_mode or film_remaining > 0
 
 func use_film() -> void:
 	film_remaining -= 1
@@ -44,6 +44,7 @@ var camera_battery: int = 100:
 # Global journal progress
 var recorded_cryptids: Array = []
 var recorded_creatures: Array = []
+var recorded_artifacts: Array = []
 var cryptids_taken: int = 0
 var creatures_taken: int = 0
 
@@ -55,8 +56,6 @@ var _camera_open := false
 var _camera_transitioning := false
 var _camera_closeup_active := false
 var _is_loading := false
-var _ending_triggered := false
-
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -74,6 +73,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if scene == null or scene.scene_file_path != "res://scenes/Forest.tscn":
 		return
 	if _is_loading:
+		return
+	if _popup_open:
 		return
 	if not event.is_pressed():
 		return
@@ -134,7 +135,10 @@ func is_camera_closeup_active() -> bool:
 	return _camera_closeup_active
 
 func is_gameplay_input_locked() -> bool:
-	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning
+	return _pause_open or _journal_open or _journal_transitioning or _camera_transitioning or _popup_open or _is_loading
+
+func is_loading() -> bool:
+	return _is_loading
 
 func can_capture_with_camera() -> bool:
 	return _camera_open and not is_gameplay_input_locked()
@@ -248,7 +252,6 @@ func reset_state() -> void:
 	_ending_triggered = false 
 	camera_battery = 100
 	max_film = 24
-	film_remaining = max_film 
 	sandbox_mode = false
 	_pause_open = false
 	_pause_settings_open = false
@@ -258,6 +261,7 @@ func reset_state() -> void:
 	_camera_transitioning = false
 	_camera_closeup_active = false
 	_is_loading = false
+	_popup_open = false
 	get_tree().paused = false
 	state_changed.emit()
 	
@@ -304,6 +308,11 @@ func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: flo
 		hitbox_y = -0.125
 		rectangle_x = 5.25
 		rectangle_y = 6.25
+	elif creature_name == "flytrap":
+		hitbox_x = -0.812
+		hitbox_y = -0.125
+		rectangle_x = 4.625
+		rectangle_y = 6.75
 	creature.collision_size = Vector2(rectangle_x, rectangle_y)
 	creature.collision_position = Vector2(hitbox_x, hitbox_y)
 	
@@ -315,11 +324,22 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 	if root == null:
 		return null
 	
-	var sprite_path := "res://assets/art/artifacts/" + artifact_name + ".png"
+	var sprite_path := "res://assets/art/miniartifacts/Mini" + artifact_name + ".png"
 	var artifact: Artifact = ARTIFACT_SCENE.instantiate()
 	artifact.artifact_name = artifact_name
 	artifact.texture = load(sprite_path)
 	artifact.position = Vector2(x, y)
+	
+	# Hardcoded Click Hitboxes:
+	var rectangle_x: float
+	var rectangle_y: float
+	if artifact_name == "Lighter":
+		rectangle_x = 2.5
+		rectangle_y = 3.75
+	else:
+		rectangle_x = 5.0
+		rectangle_y = 5.0
+	artifact.collision_size = Vector2(rectangle_x, rectangle_y)
 	
 	root.add_child(artifact)
 	return artifact
@@ -330,19 +350,19 @@ func start_spawn() -> void:
 	_is_loading = true
 	await get_tree().process_frame
 	if sandbox_mode:
-		spawn_creature("deer", false, false, -740.0, 15.0)
-		spawn_creature("palemoth", false, false, -530.0, -50.0)
-		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
-		spawn_creature("owl", false, false, -470.0, 25.0)
-		spawn_creature("deer", true, false, -365.0, 15.0)
-		spawn_creature("palemoth", true, false, -215.0, 12.0)
-		spawn_creature("blackwalnut", true, false, 70.0, -8.0)
-		spawn_creature("owl", true, false, -5.0, 25.0)
-		spawn_creature("mothbush", false, true, 150.0, 20.0)
-
+		spawn_creature("deer", false, false, -470.0, 15.0)
+		spawn_creature("deer", true, false, -122.0, 15.0)
+		spawn_creature("palemoth", false, false, -670.0, -1.0)
+		spawn_creature("palemoth", true, false, -616.0, -65.0)
+		spawn_creature("blackwalnut", false, false, -355.0, -8.0)
+		spawn_creature("blackwalnut", true, false, -218.0, -8.0)
+		spawn_creature("mothbush", false, true, -546.0, 20.0)
+		spawn_creature("owl", false, false, -275.0, 25.0)
+		spawn_creature("owl", true, false, -400.0, 25.0)
+		
 		# Spawn Artifact parameters: Artifact Name, x, y
-		spawn_artifact("AudioRecorder", 70, 25.0) #
-		spawn_artifact("Polaroid", -635, 25)
-		spawn_artifact("BearCan", -275, 30)
-		spawn_artifact("Lighter", 10, -15) #
-		spawn_artifact("Map", -545, 15)
+		spawn_artifact("AudioRecorder", 0, 0)
+		spawn_artifact("Polaroid", 25, 0)
+		spawn_artifact("BearCan", 50, 0)
+		spawn_artifact("Lighter", 75, 0)
+		spawn_artifact("Map", 100, 0)

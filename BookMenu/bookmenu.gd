@@ -10,6 +10,16 @@ const PAGE_CREATURES := {
 	1: "owl",
 	2: "palemoth",
 	3: "blackwalnut",
+	4: "flytrap",
+}
+
+# Which collected artifact unlocks the image on each page (by page index).
+const PAGE_ARTIFACTS := {
+	5: "AudioRecorder",
+	6: "Lighter",
+	7: "BearCan",
+	8: "Polaroid",
+	9: "Map",
 }
 
 var current_page := -1
@@ -51,6 +61,8 @@ func show_page(page_index: int) -> void:
 	page_traversal.show()
 
 func _is_page_unlocked(page_index: int) -> bool:
+	if PAGE_ARTIFACTS.has(page_index):
+		return GameManager.recorded_artifacts.has(PAGE_ARTIFACTS[page_index])
 	if not PAGE_CREATURES.has(page_index):
 		return false
 	return GameManager.recorded_cryptids.has(PAGE_CREATURES[page_index])

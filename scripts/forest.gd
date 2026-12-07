@@ -60,7 +60,7 @@ func _on_out_of_resources() -> void:
 	# 2. Hold on pure black for 1 second, then prep the cutscene underneath
 	await get_tree().create_timer(1.0).timeout
 	anim_sprite.visible = true
-	if GameManager.cryptids_taken == 1:
+	if GameManager.cryptids_taken == 5:
 		anim_sprite.play("ending_1")
 	else:
 		anim_sprite.play("ending_2")
@@ -79,7 +79,7 @@ func _on_out_of_resources() -> void:
 	fade_out_cutscene.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	fade_out_cutscene.tween_property(fade_rect, "color:a", 1.0, 1.5)
 	await fade_out_cutscene.finished
-	
+
 	# 6. Optional brief pause on black before loading the main menu
 	await get_tree().create_timer(0.5).timeout
 	GameManager.reset_state()

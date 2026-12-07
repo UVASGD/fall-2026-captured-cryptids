@@ -18,12 +18,8 @@ var battery_textures: Array[Texture2D] = [
 func _ready() -> void:
 	battery_on = false
 	update_battery_display()
-<<<<<<< HEAD
 	if GameManager.sandbox_mode:
 		return
-	
-=======
->>>>>>> parent of c27108a (Fade out when no film/battery)
 	while battery > 0:
 		await depletionTimer()
 		battery = maxi(battery - battery_depletion, 0)

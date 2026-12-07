@@ -5,6 +5,8 @@ extends Node
 
 signal film_changed(remaining: int, max_film: int)
 signal out_of_resources 
+var _ending_triggered = false
+
 
 var max_film := 24
 var film_remaining := 24:
@@ -56,6 +58,8 @@ var _camera_open := false
 var _camera_transitioning := false
 var _camera_closeup_active := false
 var _is_loading := false
+var _popup_open := false
+
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -74,8 +78,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _is_loading:
 		return
-	if _popup_open:
-		return
+
 	if not event.is_pressed():
 		return
 	if event is InputEventKey and event.is_echo():
@@ -350,19 +353,19 @@ func start_spawn() -> void:
 	_is_loading = true
 	await get_tree().process_frame
 	if sandbox_mode:
-		spawn_creature("deer", false, false, -470.0, 15.0)
-		spawn_creature("deer", true, false, -122.0, 15.0)
-		spawn_creature("palemoth", false, false, -670.0, -1.0)
-		spawn_creature("palemoth", true, false, -616.0, -65.0)
-		spawn_creature("blackwalnut", false, false, -355.0, -8.0)
-		spawn_creature("blackwalnut", true, false, -218.0, -8.0)
-		spawn_creature("mothbush", false, true, -546.0, 20.0)
-		spawn_creature("owl", false, false, -275.0, 25.0)
-		spawn_creature("owl", true, false, -400.0, 25.0)
-		
+		spawn_creature("deer", false, false, -740.0, 15.0)
+		spawn_creature("palemoth", false, false, -530.0, -50.0)
+		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
+		spawn_creature("owl", false, false, -470.0, 25.0)
+		spawn_creature("deer", true, false, -365.0, 15.0)
+		spawn_creature("palemoth", true, false, -215.0, 12.0)
+		spawn_creature("blackwalnut", true, false, 70.0, -8.0)
+		spawn_creature("owl", true, false, -5.0, 25.0)
+		spawn_creature("mothbush", false, true, 150.0, 20.0)
+
 		# Spawn Artifact parameters: Artifact Name, x, y
-		spawn_artifact("AudioRecorder", 0, 0)
-		spawn_artifact("Polaroid", 25, 0)
-		spawn_artifact("BearCan", 50, 0)
-		spawn_artifact("Lighter", 75, 0)
-		spawn_artifact("Map", 100, 0)
+		spawn_artifact("AudioRecorder", 70, 25.0) #
+		spawn_artifact("Polaroid", -635, 25)
+		spawn_artifact("BearCan", -275, 30)
+		spawn_artifact("Lighter", 10, -15) #
+		spawn_artifact("Map", -545, 15)

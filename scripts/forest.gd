@@ -4,6 +4,7 @@ extends Node2D
 @onready var audio_stream_player: AudioStreamPlayer = $%AudioStreamPlayer
 @onready var anim_sprite: AnimatedSprite2D = $EndingCutscene/AnimatedSprite2D
 var has_played: bool = false
+var music_tween: Tween
 var ambience: Node
 
 const POPUP_SCENE: PackedScene = preload("res://scenes/popup.tscn")
@@ -34,19 +35,44 @@ func loading_text() -> void:
 		dots = (dots + 1) % 4
 		await get_tree().create_timer(0.5).timeout
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if GameManager.camera_battery < 50 and not has_played:
-		var track: AudioStreamWAV = load("res://assets/audio/AbnormalSoundingCCTrack.wav")
-		if track.loop_mode == AudioStreamWAV.LOOP_DISABLED:
-			track.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		audio_stream_player.stream = track
-		audio_stream_player.play()
-		has_played = true
-
 func _on_loading_fade_animation_finished(anim_name: StringName) -> void:
 	$Fades/LoadingBackground.visible = false
 	GameManager.set_loading(false)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if GameManager.camera_battery < 50 and not has_played:
+		has_played = true
+		var track: AudioStreamWAV = load("res://assets/audio/AbnormalSoundingCCTrack.wav")
+		if track.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+			track.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		crossfade_music(track, 4.0, false)
+
+func crossfade_music(new_stream: AudioStream, duration: float, keep_position: bool):
+	var old_track := audio_stream_player
+	var target_db := old_track.volume_db
+	
+	var new_track := AudioStreamPlayer.new()
+	new_track.stream = new_stream
+	new_track.bus = old_track.bus
+	new_track.volume_db = -40.0
+	add_child(new_track)
+	new_track.play(old_track.get_playback_position() if keep_position else 0.0)
+
+	if music_tween and music_tween.is_valid():
+		music_tween.kill()
+		for child in get_children():
+			if child is AudioStreamPlayer and child != new_track and child != old_track:
+				child.stop()
+				child.queue_free()
+	music_tween = create_tween().set_parallel(true)
+	music_tween.tween_property(old_track, "volume_db", -40.0, duration)
+	music_tween.tween_property(new_track, "volume_db", target_db, duration)
+	await music_tween.finished
+
+	old_track.stop()
+	old_track.queue_free()
+	audio_stream_player = new_track
 
 func _on_out_of_resources() -> void:
 	var track: AudioStreamWAV
@@ -68,17 +94,13 @@ func _on_out_of_resources() -> void:
 	await get_tree().create_timer(1.0).timeout
 	self.find_child("ForestAmbience", true, false).queue_free()
 	anim_sprite.visible = true
-	GameManager.cryptids_taken = 5
 	if GameManager.cryptids_taken == 5:
 		anim_sprite.play("ending_1")
 		track = load("res://assets/audio/ending_true.wav")
-		audio_stream_player.stream = track
-		audio_stream_player.play()
 	else:
 		anim_sprite.play("ending_2")
 		track = load("res://assets/audio/ending_bad.wav")
-	audio_stream_player.stream = track
-	audio_stream_player.play()
+	crossfade_music(track, 2.0, false)
 		
 	# 3. Fade in the cutscene (by fading FadeRect alpha back down to 0)
 	var fade_in_cutscene := create_tween()

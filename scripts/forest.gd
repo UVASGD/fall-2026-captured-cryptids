@@ -14,7 +14,9 @@ func _ready():
 	GameManager.out_of_resources.connect(_on_out_of_resources)
 	loading_text()
 	await GameManager.start_spawn()
-	$AudioStreamPlayer.play()
+	var track: AudioStreamWAV = load("res://assets/audio/NormalSoundingCCLevel.wav")
+	audio_stream_player.stream = track
+	audio_stream_player.play()
 	ambience = preload("res://scripts/forest_ambience.gd").new()
 	ambience.name = "ForestAmbience"
 	add_child(ambience)
@@ -47,6 +49,8 @@ func _on_loading_fade_animation_finished(anim_name: StringName) -> void:
 	GameManager.set_loading(false)
 
 func _on_out_of_resources() -> void:
+	var track: AudioStreamWAV
+	GameManager._is_loading = true
 	fade_rect.position = Vector2.ZERO
 	fade_rect.size = get_viewport_rect().size
 	fade_rect.modulate = Color.WHITE
@@ -62,11 +66,19 @@ func _on_out_of_resources() -> void:
 	
 	# 2. Hold on pure black for 1 second, then prep the cutscene underneath
 	await get_tree().create_timer(1.0).timeout
+	self.find_child("ForestAmbience", true, false).queue_free()
 	anim_sprite.visible = true
+	GameManager.cryptids_taken = 5
 	if GameManager.cryptids_taken == 5:
 		anim_sprite.play("ending_1")
+		track = load("res://assets/audio/ending_true.wav")
+		audio_stream_player.stream = track
+		audio_stream_player.play()
 	else:
 		anim_sprite.play("ending_2")
+		track = load("res://assets/audio/ending_bad.wav")
+	audio_stream_player.stream = track
+	audio_stream_player.play()
 		
 	# 3. Fade in the cutscene (by fading FadeRect alpha back down to 0)
 	var fade_in_cutscene := create_tween()
@@ -76,17 +88,17 @@ func _on_out_of_resources() -> void:
 	
 	# 4. Wait for the cutscene animation to finish playing
 	await anim_sprite.animation_finished
+	fade_rect.modulate = Color.WHITE
 	
-	# 5. Fade the cutscene back out to black
-	var fade_out_cutscene := create_tween()
-	fade_out_cutscene.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	fade_out_cutscene.tween_property(fade_rect, "color:a", 1.0, 1.5)
-	await fade_out_cutscene.finished
-
-	# 6. Optional brief pause on black before loading the main menu
-	await get_tree().create_timer(0.5).timeout
+	var animation = $Fades/EndingFade/TransitionFade
+	animation.play("transition_fade")
+	await animation.animation_finished
+	
 	GameManager.reset_state()
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	if GameManager.cryptids_taken == 5:
+		get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func create_popup(popup_title: String) -> void:
 	var popup: PopUp = POPUP_SCENE.instantiate()

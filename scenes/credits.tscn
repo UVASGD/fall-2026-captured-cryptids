@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://10jekj3aofg3"]
 
 [ext_resource type="Script" uid="uid://dq1ru0b4staao" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="AudioStream" uid="uid://dxm8x6yep3hk1" path="res://assets/audio/NormalSoundingCCLevel.wav" id="2_2ckv8"]
 
 [sub_resource type="Animation" id="Animation_oa1go"]
 resource_name = "MenuFades"
@@ -87,3 +88,9 @@ color = Color(0, 0, 0, 1)
 
 [node name="MenuFades" type="AnimationPlayer" parent="Fade" unique_id=1891625983]
 libraries/ = SubResource("AnimationLibrary_0bpdh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1662821604]
+stream = ExtResource("2_2ckv8")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"

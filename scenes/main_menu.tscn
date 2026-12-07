@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dqo7n5iodrkjm" path="res://assets/mainmenu/playbutton.png" id="2_oa1go"]
 [ext_resource type="Texture2D" uid="uid://dikr5qdxqrw0q" path="res://assets/mainmenu/practicebutton.png" id="3_tbmy8"]
 [ext_resource type="Texture2D" uid="uid://6rv8b5opkju7" path="res://assets/mainmenu/creditsbutton.png" id="4_jk1qb"]
+[ext_resource type="AudioStream" uid="uid://ea25ea4psgn8" path="res://assets/audio/title_music.wav" id="8_tbmy8"]
 
 [sub_resource type="Animation" id="Animation_oa1go"]
 resource_name = "MenuFades"
@@ -128,6 +129,12 @@ color = Color(0, 0, 0, 1)
 
 [node name="MenuFades" type="AnimationPlayer" parent="Fade" unique_id=121489732]
 libraries/ = SubResource("AnimationLibrary_5dd4i")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=26604194]
+stream = ExtResource("8_tbmy8")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="SandboxButton" to="SandboxButton" method="_on_pressed"]

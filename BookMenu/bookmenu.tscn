@@ -24,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://dqyu7ymy75hmw" path="res://assets/art/creatures/owl-cryptid/owl_cryptid-Sheet.png" id="10_c6xvj"]
 [ext_resource type="Texture2D" uid="uid://birays73fkbdl" path="res://BookMenu/images (6).jpeg" id="10_rgyj1"]
 [ext_resource type="Texture2D" uid="uid://c4v5wv2223i1f" path="res://assets/art/creatures/blackwalnut/BlackWalnutReal.png" id="11_4aom0"]
-[ext_resource type="Texture2D" uid="uid://dcyt3oodmbuph" path="res://BookMenu/images (7).jpeg" id="11_qih02"]
 [ext_resource type="Texture2D" uid="uid://c4njbn0ri481d" path="res://assets/art/ui/ButtonHover.png" id="13_btnh"]
 [ext_resource type="Texture2D" uid="uid://bj4nmrlesr6ga" path="res://assets/art/creatures/blackwalnut-cryptid/BlackWalnutFake_0007.png" id="14_tl2rb"]
 [ext_resource type="Texture2D" uid="uid://lpw63vup52kv" path="res://assets/art/creatures/palemothfake/palemothfake_0009.png" id="15_xb2ku"]
@@ -751,66 +750,6 @@ position = Vector2(-1354.5625, -661)
 scale = Vector2(0.73039216, 0.62908494)
 texture = ExtResource("4_ma4mm")
 
-[node name="AnimalPage6" type="Control" parent="." unique_id=1704067655]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 2042.5625
-offset_top = 1253.0
-offset_right = 2082.5625
-offset_bottom = 1293.0
-
-[node name="Label" type="Label" parent="AnimalPage6" unique_id=1905024690]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -945.0
-offset_right = -1088.5625
-offset_bottom = -827.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label4" type="Label" parent="AnimalPage6" unique_id=483809690]
-layout_mode = 0
-offset_left = -940.56256
-offset_top = -945.0
-offset_right = -476.56256
-offset_bottom = -827.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage6" unique_id=655039624]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -456.0
-offset_right = -1099.5625
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage6" unique_id=779953721]
-layout_mode = 0
-offset_left = -921.56256
-offset_top = -456.0
-offset_right = -468.56256
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="ShowImage6" type="Control" parent="AnimalPage6" unique_id=348890435]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="AnimalPlaceholder2" type="Sprite2D" parent="AnimalPage6/ShowImage6" unique_id=1263308544]
-position = Vector2(-1000.2333, -1063.4493)
-texture = ExtResource("4_ma4mm")
-
-[node name="AnimalPlaceholder" type="Sprite2D" parent="AnimalPage6/ShowImage6" unique_id=349558451]
-visible = false
-position = Vector2(-1354.5625, -661)
-scale = Vector2(0.73039216, 0.62908494)
-texture = ExtResource("4_ma4mm")
-
 [node name="ArtifactPage1" type="Control" parent="." unique_id=701620406]
 visible = false
 layout_mode = 3
@@ -836,12 +775,12 @@ offset_bottom = 426.0
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
-[node name="ShowImage7" type="Control" parent="ArtifactPage1" unique_id=978759442]
+[node name="ShowImage6" type="Control" parent="ArtifactPage1" unique_id=978759442]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Images(2)" type="Sprite2D" parent="ArtifactPage1/ShowImage7" unique_id=1454482340]
+[node name="Images(2)" type="Sprite2D" parent="ArtifactPage1/ShowImage6" unique_id=1454482340]
 position = Vector2(741, 627)
 scale = Vector2(0.65993786, 0.9978903)
 texture = ExtResource("6_ocmi6")
@@ -871,12 +810,12 @@ offset_bottom = 426.0
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
-[node name="ShowImage8" type="Control" parent="ArtifactPage2" unique_id=864346443]
+[node name="ShowImage7" type="Control" parent="ArtifactPage2" unique_id=864346443]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Images(3)" type="Sprite2D" parent="ArtifactPage2/ShowImage8" unique_id=152099284]
+[node name="Images(3)" type="Sprite2D" parent="ArtifactPage2/ShowImage7" unique_id=152099284]
 position = Vector2(688, 697)
 texture = ExtResource("7_u0pjj")
 
@@ -905,12 +844,12 @@ offset_bottom = 426.0
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
-[node name="ShowImage9" type="Control" parent="ArtifactPage3" unique_id=522952645]
+[node name="ShowImage8" type="Control" parent="ArtifactPage3" unique_id=522952645]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Images(4)" type="Sprite2D" parent="ArtifactPage3/ShowImage9" unique_id=581385971]
+[node name="Images(4)" type="Sprite2D" parent="ArtifactPage3/ShowImage8" unique_id=581385971]
 position = Vector2(741, 667)
 texture = ExtResource("8_3kt0u")
 
@@ -939,12 +878,12 @@ offset_bottom = 426.0
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
-[node name="ShowImage10" type="Control" parent="ArtifactPage4" unique_id=1062707986]
+[node name="ShowImage9" type="Control" parent="ArtifactPage4" unique_id=1062707986]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Images(5)" type="Sprite2D" parent="ArtifactPage4/ShowImage10" unique_id=1080240128]
+[node name="Images(5)" type="Sprite2D" parent="ArtifactPage4/ShowImage9" unique_id=1080240128]
 position = Vector2(741, 667)
 texture = ExtResource("9_a2blu")
 
@@ -973,46 +912,14 @@ offset_bottom = 426.0
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
-[node name="ShowImage11" type="Control" parent="ArtifactPage5" unique_id=49553214]
+[node name="ShowImage10" type="Control" parent="ArtifactPage5" unique_id=49553214]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Images(6)" type="Sprite2D" parent="ArtifactPage5/ShowImage11" unique_id=1472391311]
+[node name="Images(6)" type="Sprite2D" parent="ArtifactPage5/ShowImage10" unique_id=1472391311]
 position = Vector2(755, 667)
 texture = ExtResource("10_rgyj1")
-
-[node name="ArtifactPage6" type="Control" parent="." unique_id=1936024520]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ShowImage12" type="Control" parent="ArtifactPage6" unique_id=469859311]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Images(7)" type="Sprite2D" parent="ArtifactPage6/ShowImage12" unique_id=1797557280]
-position = Vector2(723, 610)
-texture = ExtResource("11_qih02")
-
-[node name="Label15" type="Label" parent="ArtifactPage6/ShowImage12/Images(7)" unique_id=668659113]
-offset_left = 398.0
-offset_top = 187.0
-offset_right = 851.0
-offset_bottom = 370.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label16" type="Label" parent="ArtifactPage6/ShowImage12/Images(7)" unique_id=907296002]
-offset_left = -233.0
-offset_top = -302.0
-offset_right = 231.0
-offset_bottom = -184.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
 
 [node name="NoInfo" type="Control" parent="." unique_id=1845211074]
 visible = false

@@ -1,7 +1,7 @@
 extends Node2D
 
 const FIRST_PAGE := 0
-const LAST_PAGE := 11
+const LAST_PAGE := 9
 
 # Which creature unlocks the image on each page (by page index).
 # Add entries here as you add more creatures/artifacts.
@@ -24,9 +24,9 @@ var pages: Array[Control] = []
 func _ready() -> void:
 	pages.assign([
 		$AnimalPage1, $AnimalPage2, $AnimalPage3,
-		$AnimalPage4, $AnimalPage5, $AnimalPage6,
+		$AnimalPage4, $AnimalPage5,
 		$ArtifactPage1, $ArtifactPage2, $ArtifactPage3,
-		$ArtifactPage4, $ArtifactPage5, $ArtifactPage6,
+		$ArtifactPage4, $ArtifactPage5,
 	])
 	journal_background.show()
 	show_table_of_contents()
@@ -76,17 +76,15 @@ func _on_animal_2_pressed() -> void: show_page(1)
 func _on_animal_3_pressed() -> void: show_page(2)
 func _on_animal_4_pressed() -> void: show_page(3)
 func _on_animal_5_pressed() -> void: show_page(4)
-func _on_animal_6_pressed() -> void: show_page(5)
-func _on_artifacts_1_pressed() -> void: show_page(6)
-func _on_artifacts_2_pressed() -> void: show_page(7)
-func _on_artifacts_3_pressed() -> void: show_page(8)
-func _on_artifacts_4_pressed() -> void: show_page(9)
-func _on_artifacts_5_pressed() -> void: show_page(10)
-func _on_artifacts_6_pressed() -> void: show_page(11)
+func _on_artifacts_1_pressed() -> void: show_page(5)
+func _on_artifacts_2_pressed() -> void: show_page(6)
+func _on_artifacts_3_pressed() -> void: show_page(7)
+func _on_artifacts_4_pressed() -> void: show_page(8)
+func _on_artifacts_5_pressed() -> void: show_page(9)
 
 # Tabs
 func _on_artifacts_tab_pressed() -> void:
-	show_page(6)
+	show_page(5)
 
 func _on_animal_tab_pressed() -> void:
 	show_page(0)

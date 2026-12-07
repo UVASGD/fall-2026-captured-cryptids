@@ -27,6 +27,7 @@ var _pre_closeup_zoom := Vector2.ONE
 var _pre_closeup_texture: Texture2D
 
 func _ready() -> void:
+	GameManager.camera_active_changed.connect(_on_camera_toggled)
 	position_smoothing_enabled = false
 	drag_horizontal_enabled = false
 	drag_vertical_enabled = false
@@ -87,7 +88,7 @@ func transition_to_closeup(rect: Rect2) -> bool:
 	return true
 
 func transition_back_to_hallway() -> bool:
-	if _closeup_state != CloseupState.ACTIVE or not GameManager.begin_camera_transition():
+	if _closeup_state != CloseupState.ACTIVE or not GameManager.begin_camera_transition(false):
 		return false
 
 	_closeup_state = CloseupState.EXITING
@@ -152,3 +153,7 @@ func _finish_exit_closeup() -> void:
 func _kill_transition() -> void:
 	if _transition and _transition.is_valid():
 		_transition.kill()
+
+func _on_camera_toggled(is_open: bool) -> void:
+	if not is_open and _closeup_state == CloseupState.ACTIVE:
+		transition_back_to_hallway()

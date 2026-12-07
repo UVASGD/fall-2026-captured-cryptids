@@ -95,7 +95,7 @@ func _leave_closeup() -> void:
 		camera = get_viewport().get_camera_2d()
 	# Pause-respecting timers: the exit must not fire while a menu is open.
 	await get_tree().create_timer(0.8, false).timeout
-	while is_inside_tree() and not camera.transition_back_to_hallway():
+	while is_inside_tree() and GameManager.is_camera_closeup_active() and not camera.transition_back_to_hallway():
 		await get_tree().create_timer(0.1, false).timeout
 
 func _on_closeup_changed(is_active: bool) -> void:
@@ -200,4 +200,10 @@ func despawn() -> void:
 func mark_normal_shot() -> void:
 	if GameManager.sandbox_mode:
 		modulate = Color.GREEN
+	if bush_zoom:
+		# A wrong shot inside the bush still ends the close-up
+		is_captured = true
+		leaving_closeup = true
+		_leave_closeup()
+	elif GameManager.sandbox_mode:
 		is_captured = true

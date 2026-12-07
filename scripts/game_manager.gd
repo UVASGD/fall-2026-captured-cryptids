@@ -229,7 +229,7 @@ func complete_journal_transition(is_open: bool) -> void:
 	state_changed.emit()
 
 func request_toggle_camera() -> bool:
-	if _pause_open or _journal_open or _journal_transitioning or _camera_transitioning or _camera_closeup_active:
+	if _pause_open or _journal_open or _journal_transitioning or _camera_transitioning:
 		return false
 	_camera_open = not _camera_open
 	camera_active_changed.emit(_camera_open)
@@ -237,8 +237,10 @@ func request_toggle_camera() -> bool:
 	return true
 
 ## Returns false if another modal UI or camera movement transition owns gameplay input.
-func begin_camera_transition() -> bool:
-	if not _camera_open or is_gameplay_input_locked():
+func begin_camera_transition(needs_camera := true) -> bool:
+	if needs_camera and not _camera_open:
+		return false
+	if is_gameplay_input_locked():
 		return false
 	_camera_transitioning = true
 	camera_transition_changed.emit(true)

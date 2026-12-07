@@ -8,8 +8,8 @@ signal out_of_resources
 var _ending_triggered = false
 
 
-var max_film := 24
-var film_remaining := 24:
+var max_film := 5
+var film_remaining := 5:
 	set(value):
 		film_remaining = clampi(value, 0, max_film)
 		film_changed.emit(film_remaining, max_film)

@@ -92,7 +92,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var creature := _target_creature()
-	if creature and creature.has_closeup_transition and creature.current_state == Creature.State.ZOOMED_OUT:
+	if creature and creature.has_closeup_transition and creature.current_state == Creature.State.ZOOMED_OUT and creature.is_cryptid == true:
 		creature._when_clicked()
 		if creature.current_state == Creature.State.ZOOMED_IN:
 			Sfx.play(self, Sfx.GRASS, Sfx.GRASS_DB, 2.0)
@@ -100,7 +100,7 @@ func _input(event: InputEvent) -> void:
 			return
 		creature = null # emptied bush: nothing left to photograph
 
-	if creature == null:
+	if creature == null or creature.is_cryptid == false:
 		# No stray shots while zooming back out of a close-up.
 		if GameManager.is_camera_closeup_active() and Creature.leaving_closeup:
 			return

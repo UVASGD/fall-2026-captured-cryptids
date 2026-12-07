@@ -1,6 +1,6 @@
 extends RichTextLabel
 
-const LOW_FILM := 5
+const LOW_FILM := 1
 const PULSE_TIME := 0.4       # seconds per fade (white -> red, red -> white)
 const SLIDE_DISTANCE := 16.0  # pixels the new number falls
 const SLIDE_TIME := 0.25      # seconds for the slide

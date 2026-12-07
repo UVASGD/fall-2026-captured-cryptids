@@ -11,8 +11,12 @@ func _on_pressed() -> void:
 	#var tween = create_tween()
 	#tween.tween_property($CanvasLayer/ColorRect, "modulate:a", 1.0, 1.5).from(0.0)
 	#await tween.finished
+	var forest:= get_tree().current_scene
+	for player in forest.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+	var ambience := forest.find_child("ForestAmbience", true, false)
+	ambience.set_process(false)
+	ambience.queue_free()
 	GameManager.reset_state()
-	var audio := get_tree().current_scene.find_child("AudioStreamPlayer", true, false)
-	audio.stop()
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	pass

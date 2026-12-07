@@ -273,7 +273,7 @@ func reset_state() -> void:
 	get_tree().paused = false
 	state_changed.emit()
 	
-func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: float, y: float, closeup_only: bool = false) -> Creature:
+func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, bush_zoom: bool, x: float, y: float) -> Creature:
 	var root := get_tree().current_scene.find_child("CreatureRoot", true, false)
 	if root == null:
 		return null
@@ -285,8 +285,8 @@ func spawn_creature(creature_name: String, cryptid: bool, close_up: bool, x: flo
 	creature.has_closeup_transition = close_up
 	creature.sprite_frames = load(frames_path)
 	creature.position = Vector2(x, y)
-	creature.closeup_only = closeup_only
-	if closeup_only:
+	creature.bush_zoom = bush_zoom
+	if bush_zoom:
 		creature.scale = Vector2(0.5, 0.5) # the close-up is zoomed in
 	
 	# Hardcoded Camera Hitboxes:
@@ -357,23 +357,22 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 
 func start_spawn() -> void:
 	# Placeholder spawns, in the future put these spawns into actual levels
-	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, x, y
+	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, Bush Zoom?, x, y
 	_is_loading = true
 	await get_tree().process_frame
 
 	if sandbox_mode:
-		spawn_creature("deer", false, false, -740.0, 15.0)
-		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
-		spawn_creature("owl", false, false, -470.0, 25.0)
-		spawn_creature("deer", true, false, -365.0, 15.0)
-		spawn_creature("blackwalnut", true, false, 70.0, -8.0)
-		spawn_creature("owl", true, false, -5.0, 25.0)
-		spawn_creature("mothbush", false, true, 150.0, 20.0)
-		spawn_creature("flytrap", false, false, -200.0, 30.0)
-		spawn_creature("flytrap", true, false, -110.0, 30.0)
-		# Pale moths only exist inside the mothbush close-up, either side of the bush.
-		spawn_creature("palemoth", false, false, 122.0, 10.0, true)
-		spawn_creature("palemoth", true, false, 178.0, 10.0, true)
+		spawn_creature("deer", false, false, false, -740.0, 15.0)
+		spawn_creature("blackwalnut", false, false, false, -635.0, -8.0)
+		spawn_creature("owl", false, false, false, -470.0, 25.0)
+		spawn_creature("deer", true, false, false, -365.0, 15.0)
+		spawn_creature("blackwalnut", true, false, false, 70.0, -8.0)
+		spawn_creature("owl", true, false, false, -5.0, 25.0)
+		spawn_creature("mothbush", false, true, false, 150.0, 20.0)
+		spawn_creature("flytrap", false, false, false, -200.0, 30.0)
+		spawn_creature("flytrap", true, false, false, -110.0, 30.0)
+		spawn_creature("palemoth", false, false, true, 122.0, 10.0)
+		spawn_creature("palemoth", true, false, true, 178.0, 10.0)
 
 		# Spawn Artifact parameters: Artifact Name, x, y
 		spawn_artifact("AudioRecorder", 70, 25.0) #

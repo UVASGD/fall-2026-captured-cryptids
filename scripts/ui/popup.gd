@@ -17,8 +17,8 @@ func set_text() -> void:
 		set_alignments(0, 0)
 		$Body.text = "D/Right Arrow Keys: Move right
 		A/Left Arrow Keys: Move Left
-		R Key: Open Camera
-		E Key: Open Journal
+		R Key: Open/Close Camera
+		E Key: Open/Close Journal
 		Left Click: Take photos/Pick Up
 		Esc Key: Pause Menu"
 		$Exit.text = "Click anywhere to close"

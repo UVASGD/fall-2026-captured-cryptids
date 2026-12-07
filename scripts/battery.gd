@@ -18,18 +18,24 @@ var battery_textures: Array[Texture2D] = [
 func _ready() -> void:
 	battery_on = false
 	update_battery_display()
+
+func _process(_delta: float) -> void:
+	GameManager.camera_battery = battery
+	if $DepletionDebug.visible != false:
+		$DepletionDebug.text = "%.1f" % $DepletionTimer.time_left
+	
+	if (not GameManager._is_loading) && (not GameManager._popup_open) && (not battery_on):
+		start_battery()
+
+func start_battery() -> void:
 	if GameManager.sandbox_mode:
 		return
+
+	battery_on = true
 	while battery > 0:
 		await depletionTimer()
 		battery = maxi(battery - battery_depletion, 0)
-		# Shared value drives the music switch and the out-of-battery ending.
-		GameManager.camera_battery = battery
 		update_battery_display()
-
-func _process(_delta: float) -> void:
-	if $DepletionDebug.visible != false:
-		$DepletionDebug.text = "%.1f" % $DepletionTimer.time_left
 
 func update_battery_display() -> void:
 	if GameManager.sandbox_mode:

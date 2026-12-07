@@ -30,7 +30,7 @@ var current_state: State = State.ZOOMED_OUT
 
 var base_x: float = 0.0
 ## Only visible and capturable inside a close-up (the pale moths).
-var closeup_only: bool = false
+var bush_zoom: bool = false
 ## Set after a close-up capture so nothing else is clicked while zooming back out.
 static var leaving_closeup := false
 var is_captured: bool = false
@@ -58,7 +58,7 @@ func _when_clicked() -> void:
 		is_captured = true
 		GameManager.cryptids_taken += 1
 		set_revealed(true)
-		if closeup_only:
+		if bush_zoom:
 			leaving_closeup = true
 			_leave_closeup()
 		return # Stop here so the camera isn't affected
@@ -116,7 +116,7 @@ func _process(_delta: float) -> void:
 	if cam:
 		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)
 	var zoomed: bool = cam != null and cam.get("showing_closeup") == true
-	if closeup_only:
+	if bush_zoom:
 		visible = zoomed
 	elif not get_tree().get_nodes_in_group("closeup_creatures").is_empty():
 		visible = not zoomed # only the close-up's own creatures show inside it
@@ -128,7 +128,7 @@ func _ready() -> void:
 	add_to_group("creatures")
 	GameManager.camera_closeup_changed.connect(_on_closeup_changed)
 	leaving_closeup = false
-	if closeup_only:
+	if bush_zoom:
 		add_to_group("closeup_creatures")
 		visible = false
 

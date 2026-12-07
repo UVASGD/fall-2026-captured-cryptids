@@ -51,7 +51,7 @@ func _target_creature() -> Creature:
 		if not creature.visible:
 			continue
 		# Inside a close-up, target what lives there; with nothing inside, the zoomed creature.
-		if closeup and not (creature.closeup_only if has_inside else creature.current_state == Creature.State.ZOOMED_IN):
+		if closeup and not (creature.bush_zoom if has_inside else creature.current_state == Creature.State.ZOOMED_IN):
 			continue
 		var distance := global_position.distance_squared_to(creature.collision_shape.global_position)
 		if distance < best_distance:
@@ -110,5 +110,5 @@ func _input(event: InputEvent) -> void:
 		return
 
 	creature._when_clicked()
-	Sfx.play(self, Sfx.CLICK_DEPOSIT if creature.closeup_only else Sfx.CLICK)
+	Sfx.play(self, Sfx.CLICK_DEPOSIT if creature.bush_zoom else Sfx.CLICK)
 	get_viewport().set_input_as_handled()

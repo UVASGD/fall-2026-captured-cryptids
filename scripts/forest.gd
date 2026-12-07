@@ -2,8 +2,9 @@ extends Node2D
 
 @onready var fade_rect: ColorRect = $Fades/EndingFade
 @onready var audio_stream_player: AudioStreamPlayer = $%AudioStreamPlayer
+@onready var anim_sprite: AnimatedSprite2D = $EndingCutscene/AnimatedSprite2D
 var has_played: bool = false
-@onready var anim_sprite: AnimatedSprite2D = $CanvasLayer/AnimatedSprite2D
+var ambience: Node
 
 const POPUP_SCENE: PackedScene = preload("res://scenes/popup.tscn")
 
@@ -14,7 +15,9 @@ func _ready():
 	loading_text()
 	await GameManager.start_spawn()
 	$AudioStreamPlayer.play()
-	add_child(preload("res://scripts/forest_ambience.gd").new())
+	ambience = preload("res://scripts/forest_ambience.gd").new()
+	ambience.name = "ForestAmbience"
+	add_child(ambience)
 	$Fades/LoadingBackground/LoadingFade.play("LoadingFade")
 	
 	if GameManager.sandbox_mode:

@@ -92,8 +92,23 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var creature := _target_creature()
+	if creature and creature.has_closeup_transition and creature.current_state == Creature.State.ZOOMED_OUT:
+		creature._when_clicked()
+		if creature.current_state == Creature.State.ZOOMED_IN:
+			Sfx.play(self, Sfx.GRASS, Sfx.GRASS_DB, 2.0)
+			get_viewport().set_input_as_handled()
+			return
+		creature = null # emptied bush: nothing left to photograph
+
 	if creature == null:
-		return   # clicked empty space: no film used
-	
+		# No stray shots while zooming back out of a close-up.
+		if GameManager.is_camera_closeup_active() and Creature.leaving_closeup:
+			return
+		if not GameManager.sandbox_mode:
+			GameManager.use_film()
+		Sfx.play(self, Sfx.INCORRECT, Sfx.INCORRECT_DB)
+		return
+
 	creature._when_clicked()
+	Sfx.play(self, Sfx.CLICK_DEPOSIT if creature.closeup_only else Sfx.CLICK)
 	get_viewport().set_input_as_handled()

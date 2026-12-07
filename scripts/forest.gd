@@ -12,6 +12,7 @@ func _ready():
 	loading_text()
 	await GameManager.start_spawn()
 	$AudioStreamPlayer.play()
+	add_child(preload("res://scripts/forest_ambience.gd").new())
 	$Fades/LoadingBackground/LoadingFade.play("LoadingFade")
 	
 	if GameManager.sandbox_mode:

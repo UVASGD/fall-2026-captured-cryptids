@@ -62,6 +62,8 @@ func collect() -> void:
 		return
 	var animation = $Collected
 	GameManager.recorded_artifacts.append(artifact_name)
+	# Parented to the scene: this artifact frees itself before the clip ends.
+	Sfx.play(get_tree().current_scene, Sfx.WRITING, Sfx.WRITING_DB, Sfx.WRITING_SECONDS)
 	self.texture = load("res://assets/art/artifacts/" + artifact_name + ".png")
 	animation.play("Collected")
 	await animation.animation_finished

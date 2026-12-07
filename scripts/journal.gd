@@ -20,6 +20,7 @@ func _on_journal_visibility_requested(is_open: bool) -> void:
 
 	if is_open:
 		visible = true
+		Sfx.play(self, Sfx.PAGE_TURN)
 		tween.set_ease(Tween.EASE_OUT)
 		tween.tween_property(self, "offset", Vector2.ZERO, 0.375)
 		tween.tween_callback(func(): GameManager.complete_journal_transition(true))

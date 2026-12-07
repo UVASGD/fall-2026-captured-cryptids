@@ -84,10 +84,12 @@ func _on_back_button_pressed() -> void:
 func _on_before_pressed() -> void:
 	if current_page > FIRST_PAGE:
 		show_page(current_page - 1)
+		Sfx.play(self, Sfx.PAGE_TURN)
 
 func _on_next_pressed() -> void:
 	if current_page < LAST_PAGE:
 		show_page(current_page + 1)
+		Sfx.play(self, Sfx.PAGE_TURN)
 
 # Table of contents buttons
 func _on_animal_1_pressed() -> void: show_page(0)
@@ -104,6 +106,8 @@ func _on_artifacts_5_pressed() -> void: show_page(9)
 # Tabs
 func _on_artifacts_tab_pressed() -> void:
 	show_page(5)
+	Sfx.play(self, Sfx.PAGE_TURN)
 
 func _on_animal_tab_pressed() -> void:
 	show_page(0)
+	Sfx.play(self, Sfx.PAGE_TURN)

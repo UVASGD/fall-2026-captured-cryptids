@@ -106,6 +106,7 @@ func record_capture() -> void:
 	var list: Array = GameManager.recorded_cryptids if is_cryptid else GameManager.recorded_creatures
 	if not list.has(creature_name):
 		list.append(creature_name)
+		Sfx.play(self, Sfx.WRITING, Sfx.WRITING_DB, Sfx.WRITING_SECONDS)
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -124,6 +125,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	base_x = position.x
+	add_to_group("creatures")
 	GameManager.camera_closeup_changed.connect(_on_closeup_changed)
 	leaving_closeup = false
 	if closeup_only:

@@ -256,7 +256,7 @@ func _sync_scene_tree_pause() -> void:
 func reset_state() -> void:
 	_ending_triggered = true # refilling must not fire the ending
 	camera_battery = 100
-	max_film = 24
+	max_film = 5
 	film_remaining = max_film
 	walking_points = 0
 	_ending_triggered = false

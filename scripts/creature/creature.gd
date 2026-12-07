@@ -144,6 +144,7 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(randi_range(1,3), false).timeout
 	anim_loop()
+	$SpawnFade.play("spawn_fade")
 
 func set_revealed(value: bool) -> void:
 	if is_captured and not value:

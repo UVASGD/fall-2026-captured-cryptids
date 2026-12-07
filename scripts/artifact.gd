@@ -26,8 +26,8 @@ func _update_collision() -> void:
 
 func _ready() -> void:
 	$Hitbox.visible = true
-	self.modulate = "ffffff"
 	base_x = position.x
+	$SpawnFade.play("spawn_fade")
 
 func _process(_delta: float) -> void:
 	# Draw at the copy of our spawn x nearest the camera so we survive the world wrap.

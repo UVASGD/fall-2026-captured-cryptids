@@ -116,7 +116,60 @@ _data = {
 &"RESET": SubResource("Animation_a37it")
 }
 
+[sub_resource type="Animation" id="Animation_p7ewq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2ue23"]
+resource_name = "despawn_fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7yqln"]
+resource_name = "spawn_fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ue23"]
+_data = {
+&"RESET": SubResource("Animation_p7ewq"),
+&"despawn_fade": SubResource("Animation_2ue23"),
+&"spawn_fade": SubResource("Animation_7yqln")
+}
+
 [node name="ArtifactSprite2D" type="Sprite2D" unique_id=763853226]
+modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_a37it")
 script = ExtResource("1_0lcuo")
@@ -132,3 +185,6 @@ shape = SubResource("RectangleShape2D_a37it")
 
 [node name="Collected" type="AnimationPlayer" parent="." unique_id=1697645192]
 libraries/ = SubResource("AnimationLibrary_p7ewq")
+
+[node name="SpawnFade" type="AnimationPlayer" parent="." unique_id=146632723]
+libraries/ = SubResource("AnimationLibrary_2ue23")

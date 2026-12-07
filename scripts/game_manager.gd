@@ -60,6 +60,8 @@ var _camera_closeup_active := false
 var _is_loading := false
 var _popup_open := false
 
+# Global Main Gameplay Values
+var walking_points: int = 0
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -256,6 +258,7 @@ func reset_state() -> void:
 	camera_battery = 100
 	max_film = 24
 	film_remaining = max_film
+	walking_points = 0
 	_ending_triggered = false
 	recorded_cryptids.clear()
 	recorded_creatures.clear()
@@ -355,12 +358,18 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 	root.add_child(artifact)
 	return artifact
 
+func despawn_creature() -> void:
+	pass
+
+func despawn_artifact() -> void:
+	pass
+
 func start_spawn() -> void:
 	# Placeholder spawns, in the future put these spawns into actual levels
 	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, Bush Zoom?, x, y
 	_is_loading = true
 	await get_tree().process_frame
-
+	
 	if sandbox_mode:
 		spawn_creature("deer", false, false, false, -740.0, 15.0)
 		spawn_creature("blackwalnut", false, false, false, -635.0, -8.0)
@@ -380,3 +389,31 @@ func start_spawn() -> void:
 		spawn_artifact("BearCan", -275, 30)
 		spawn_artifact("Lighter", 10, -15) #
 		spawn_artifact("Map", -545, 15)
+	else:
+		var walking_milestone: int = 25
+		var chosen_creature: String
+		var chosen_artifact: String
+		var cryptid_randomizer: bool = false
+		var creature_spawner: Array = [
+			"deer",
+			"blackwalnut",
+			"owl",
+			"mothbush",
+			"flytrap"
+		]
+		var artifact_spawner: Array = [
+			"AudioRecorder",
+			"Polaroid",
+			"BearCan",
+			"Lighter",
+			"Map"
+		]
+		#while camera_battery > 0 && film_remaining > 0:
+		#	if walking_points >= walking_milestone:
+		#		chosen_creature = creature_spawner.pick_random()
+		#		if chosen_creature == "mothbush":
+		#			spawn_creature(chosen_creature, false, true, false, randi(-150.0, 150.0), 20.0)
+		#			spawn_creature("palemoth", )
+		#		else:
+		#			spawn_creature(chosen_creature, )
+		#		walking_milestone *= 2

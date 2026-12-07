@@ -64,6 +64,22 @@ region = Rect2(19.954, 20.634, 51.213, 61.203)
 atlas = ExtResource("24_y1sv2")
 region = Rect2(19.954, 20.634, 51.213, 61.203)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grab"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(1, 1, 1, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(1, 1, 1, 0.25)
+
+[sub_resource type="Theme" id="Theme_desc"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_grab")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_grab")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_grab")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_track")
+
 [node name="Journal" type="Node2D" unique_id=2056271101]
 scale = Vector2(0.125, 0.125)
 script = ExtResource("1_am6ud")
@@ -141,20 +157,20 @@ texture = ExtResource("6_l2uxq")
 
 [node name="Next" type="TextureButton" parent="PageTraversal" unique_id=1436267025]
 layout_mode = 0
-offset_left = 1552.0001
-offset_top = 904.0
-offset_right = 1562.0001
-offset_bottom = 914.0
-scale = Vector2(10.685, 10)
+offset_left = 1576.0
+offset_top = 928.0
+offset_right = 1586.0
+offset_bottom = 938.0
+scale = Vector2(8.291602, 7.760039)
 texture_normal = ExtResource("7_tyq6p")
 
 [node name="Before" type="TextureButton" parent="PageTraversal" unique_id=1233638397]
 layout_mode = 0
-offset_left = 344.00012
-offset_top = 903.99994
-offset_right = 354.00012
-offset_bottom = 913.99994
-scale = Vector2(10.558156, 9.88065)
+offset_left = 344.0
+offset_top = 928.0
+offset_right = 354.0
+offset_bottom = 938.0
+scale = Vector2(8.193171, 7.667423)
 texture_normal = ExtResource("8_8pohe")
 
 [node name="TableOfContents" type="Control" parent="." unique_id=811960900]
@@ -430,39 +446,23 @@ offset_bottom = 666.99994
 
 [node name="Label" type="Label" parent="AnimalPage1" unique_id=1132142618]
 layout_mode = 0
-offset_left = -538.56256
-offset_top = -329.99994
-offset_right = -74.56256
-offset_bottom = -211.99994
+offset_left = -620.563
+offset_top = -299.0
+offset_right = -304.351
+offset_bottom = -241.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "Deer"
+text = "Creature: Deer"
 
 [node name="Label4" type="Label" parent="AnimalPage1" unique_id=450195385]
 layout_mode = 0
-offset_left = 73.43744
-offset_top = -329.99994
-offset_right = 537.43744
-offset_bottom = -211.99994
+offset_left = 43.437
+offset_top = -299.0
+offset_right = 359.649
+offset_bottom = -241.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage1" unique_id=1279856330]
-layout_mode = 0
-offset_left = -538.56256
-offset_top = 159.00006
-offset_right = -85.56256
-offset_bottom = 342.00006
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage1" unique_id=205317909]
-layout_mode = 0
-offset_left = 92.43744
-offset_top = 159.00006
-offset_right = 545.43744
-offset_bottom = 342.00006
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
+text = "Cryptid: Deer"
 
 [node name="ShowImage1" type="Control" parent="AnimalPage1" unique_id=710358865]
 anchors_preset = 0
@@ -487,6 +487,26 @@ sprite_frames = ExtResource("21_deer")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
 
+[node name="RegularText" type="RichTextLabel" parent="AnimalPage1/ShowImage1" unique_id=1854989757]
+layout_mode = 0
+offset_left = -620.563
+offset_top = 128.0
+offset_right = -60.552
+offset_bottom = 293.003
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "Peaceful, docile herbivores, they can be found nibbling upon plants or wandering about the forest. While they tend to freeze upon noticing humans, they are quick to run away when disturbed, so it's important to be quiet when photographing them."
+
+[node name="CryptidText" type="RichTextLabel" parent="AnimalPage1/ShowImage1" unique_id=1587301717]
+layout_mode = 0
+offset_left = 43.437
+offset_top = 128.0
+offset_right = 603.448
+offset_bottom = 293.003
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "These strange mockeries appear to eat with many tongues and sharp teeth that emerge from their deceptively small mouths. Like regular deer, they don't seem to take any interest in engaging with humans, but their teeth do not belong to prey, and the mere sight of their long tongues is enough to wonder what they might be used to eat."
+
 [node name="AnimalPage2" type="Control" parent="." unique_id=1993627855]
 visible = false
 layout_mode = 3
@@ -498,39 +518,23 @@ offset_bottom = 1293.0
 
 [node name="Label" type="Label" parent="AnimalPage2" unique_id=729000514]
 layout_mode = 0
-offset_left = -1552.5625
-offset_top = -945.0
-offset_right = -1088.5625
-offset_bottom = -827.0
+offset_left = -1642.562
+offset_top = -925.0
+offset_right = -1326.351
+offset_bottom = -867.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Creature: Barn Owl"
 
 [node name="Label4" type="Label" parent="AnimalPage2" unique_id=1794745149]
 layout_mode = 0
-offset_left = -940.56256
-offset_top = -945.0
-offset_right = -476.56256
-offset_bottom = -827.0
+offset_left = -978.562
+offset_top = -925.0
+offset_right = -662.351
+offset_bottom = -867.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage2" unique_id=800193322]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -456.0
-offset_right = -1099.5625
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage2" unique_id=1905014343]
-layout_mode = 0
-offset_left = -921.56256
-offset_top = -456.0
-offset_right = -468.56256
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
+text = "Cryptid: Barn Owl"
 
 [node name="ShowImage2" type="Control" parent="AnimalPage2" unique_id=1573215896]
 anchors_preset = 0
@@ -539,8 +543,8 @@ offset_bottom = 40.0
 
 [node name="OwlRegular" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=201067088]
 texture_filter = 1
-position = Vector2(-1329.603, -684.04047)
-scale = Vector2(6.8778324, 6.857373)
+position = Vector2(-1386.5626, -685)
+scale = Vector2(6.556897, 6.5373926)
 sprite_frames = ExtResource("21_owl")
 animation = &"normal"
 script = ExtResource("20_jcre")
@@ -548,10 +552,30 @@ script = ExtResource("20_jcre")
 [node name="OwlCryptid" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=986861407]
 texture_filter = 1
 position = Vector2(-729.6028, -684.04047)
-scale = Vector2(6.8778324, 6.857373)
+scale = Vector2(6.556897, 6.5373926)
 sprite_frames = ExtResource("21_owl")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
+
+[node name="RegularText" type="RichTextLabel" parent="AnimalPage2/ShowImage2" unique_id=1015344544]
+layout_mode = 0
+offset_left = -1642.563
+offset_top = -498.0
+offset_right = -1082.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "The barn owl is one of the most common types of owls in the US. They can be identified by their characteristic heart-shaped faces. Owls can only turn their heads around 270 degrees, not a full 360. Comb-like serrations on the edges of their wings allow barn owls to fly nearly silently by breaking up the turbulent air that creates the flapping sound heard in other birds."
+
+[node name="CryptidText" type="RichTextLabel" parent="AnimalPage2/ShowImage2" unique_id=820024499]
+layout_mode = 0
+offset_left = -978.563
+offset_top = -498.0
+offset_right = -418.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "Barn owls are typically not aggressive towards humans unless they are protecting their nest. This strange subspecies of barn owl is incredibly territorial, but can easily be identified by its extreme head rotations. These owls may puff up their feathers, clack their bills, or emit a strange red glow from their eyes if they are feeling threatened. Back away slowly if you see any of these signs!"
 
 [node name="AnimalPage3" type="Control" parent="." unique_id=2045009200]
 visible = false
@@ -564,39 +588,23 @@ offset_bottom = 1293.0
 
 [node name="Label" type="Label" parent="AnimalPage3" unique_id=404647243]
 layout_mode = 0
-offset_left = -1552.5625
-offset_top = -945.0
-offset_right = -1088.5625
-offset_bottom = -827.0
+offset_left = -1642.562
+offset_top = -925.0
+offset_right = -1326.351
+offset_bottom = -867.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Creature: Pale Moth"
 
 [node name="Label4" type="Label" parent="AnimalPage3" unique_id=254288184]
 layout_mode = 0
-offset_left = -940.56256
-offset_top = -945.0
-offset_right = -476.56256
-offset_bottom = -827.0
+offset_left = -978.562
+offset_top = -925.0
+offset_right = -662.351
+offset_bottom = -867.741
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage3" unique_id=1535434618]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -456.0
-offset_right = -1099.5625
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage3" unique_id=1149578796]
-layout_mode = 0
-offset_left = -921.56256
-offset_top = -456.0
-offset_right = -468.56256
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
+text = "Cryptid: Pale Moth"
 
 [node name="ShowImage3" type="Control" parent="AnimalPage3" unique_id=807125717]
 anchors_preset = 0
@@ -619,8 +627,27 @@ sprite_frames = ExtResource("21_palemoth")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
 
+[node name="RegularText" type="RichTextLabel" parent="AnimalPage3/ShowImage3" unique_id=56444824]
+layout_mode = 0
+offset_left = -1642.563
+offset_top = -498.0
+offset_right = -1082.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "These moths use their unique pattern to protect them from predators. Their wings are meant to look like the eyes of a larger animal to scare away any predators. This often leads to wing damage in the moth, but thankfully this does not affect the insects' flight."
+
+[node name="CryptidText" type="RichTextLabel" parent="AnimalPage3/ShowImage3" unique_id=3028700]
+layout_mode = 0
+offset_left = -978.563
+offset_top = -498.0
+offset_right = -418.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "Most insects possess compound eyes which have poor image resolution and a large field of view; however, this moth has two single-aperture eyes on each wing. The sight of these eyes induces an uneasy feeling in the observer, and it's uncertain what they're used to see - potentially things that we cannot."
+
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -630,41 +657,26 @@ offset_bottom = 1293.0
 
 [node name="Label" type="Label" parent="AnimalPage4" unique_id=840363880]
 layout_mode = 0
-offset_left = -1552.5625
-offset_top = -945.0
-offset_right = -1088.5625
-offset_bottom = -827.0
+offset_left = -1642.5625
+offset_top = -925.0
+offset_right = -1149.5625
+offset_bottom = -867.741
+scale = Vector2(1.123454, 1.0499464)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Creature: Black Walnut"
 
 [node name="Label4" type="Label" parent="AnimalPage4" unique_id=254808781]
 layout_mode = 0
-offset_left = -940.56256
-offset_top = -945.0
-offset_right = -476.56256
-offset_bottom = -827.0
+offset_left = -978.563
+offset_top = -925.0
+offset_right = -508.563
+offset_bottom = -867.741
+scale = Vector2(1.123454, 1.0499464)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage4" unique_id=179828052]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -456.0
-offset_right = -1099.5625
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage4" unique_id=1655284099]
-layout_mode = 0
-offset_left = -921.56256
-offset_top = -456.0
-offset_right = -468.56256
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
+text = "Cryptid: Black Walnut"
 
 [node name="ShowImage4" type="Control" parent="AnimalPage4" unique_id=962297580]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -685,6 +697,26 @@ sprite_frames = ExtResource("21_blackwalnut")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
 
+[node name="RegularText" type="RichTextLabel" parent="AnimalPage4/ShowImage4" unique_id=1120830992]
+layout_mode = 0
+offset_left = -1642.563
+offset_top = -498.0
+offset_right = -1082.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "The Black Walnut is a deciduous tree that grows across the Eastern United States known for its beautiful deep brown wood and the walnuts it produces. The walnuts are harvested in the fall when their yellow-green husks begin to turn brown, making them easier to remove to get to the nut inside."
+
+[node name="CryptidText" type="RichTextLabel" parent="AnimalPage4/ShowImage4" unique_id=898116069]
+layout_mode = 0
+offset_left = -978.563
+offset_top = -498.0
+offset_right = -418.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "These creatures have mastered camouflage, looking almost indistinguishable from the common Black Walnut. However, this camouflage is puzzling, as they do not use it to capture prey nor do they need to hide from predators due to their thick, bark-like outer shell. This suggests that it merely uses its eye to watch other creatures - perhaps including humans - without their knowledge."
+
 [node name="AnimalPage5" type="Control" parent="." unique_id=1768465902]
 visible = false
 layout_mode = 3
@@ -696,39 +728,23 @@ offset_bottom = 1293.0
 
 [node name="Label" type="Label" parent="AnimalPage5" unique_id=1187949547]
 layout_mode = 0
-offset_left = -1552.5625
-offset_top = -945.0
-offset_right = -1088.5625
-offset_bottom = -827.0
+offset_left = -1642.5625
+offset_top = -917.0
+offset_right = -1127.5625
+offset_bottom = -859.741
+scale = Vector2(0.99953866, 0.9341389)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Creature: Venus Flytrap"
 
 [node name="Label4" type="Label" parent="AnimalPage5" unique_id=1060320848]
 layout_mode = 0
-offset_left = -940.56256
-offset_top = -945.0
-offset_right = -476.56256
-offset_bottom = -827.0
+offset_left = -978.5625
+offset_top = -917.0
+offset_right = -486.5625
+offset_bottom = -859.741
+scale = Vector2(0.99953866, 0.9341389)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
-
-[node name="Label2" type="Label" parent="AnimalPage5" unique_id=663278894]
-layout_mode = 0
-offset_left = -1552.5625
-offset_top = -456.0
-offset_right = -1099.5625
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
-[node name="Label3" type="Label" parent="AnimalPage5" unique_id=468518727]
-layout_mode = 0
-offset_left = -921.56256
-offset_top = -456.0
-offset_right = -468.56256
-offset_bottom = -273.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
+text = "Cryptid: Venus Flytrap"
 
 [node name="ShowImage5" type="Control" parent="AnimalPage5" unique_id=1774910613]
 anchors_preset = 0
@@ -750,6 +766,26 @@ scale = Vector2(5.6562605, 5.6562605)
 sprite_frames = ExtResource("21_flytrap")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
+
+[node name="RegularText" type="RichTextLabel" parent="AnimalPage5/ShowImage5" unique_id=1642173350]
+layout_mode = 0
+offset_left = -1642.563
+offset_top = -498.0
+offset_right = -1082.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "The venus flytrap is one of the most well-known carnivorous plants. It catches insects and arachnids in its jaw-like leaf structure, using trigger hairs to feel when a crawly has entered its jaws and snap them shut. Once its prey is trapped, it releases digestive enzymes to break it down and absorb the nutrients into its leaves."
+
+[node name="CryptidText" type="RichTextLabel" parent="AnimalPage5/ShowImage5" unique_id=1121735873]
+layout_mode = 0
+offset_left = -978.563
+offset_top = -498.0
+offset_right = -418.552
+offset_bottom = -332.997
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "Identifiable by its large tongue-like structure, these carnivorous plants are among the few that are able to capture small vertebrates such as rats, lizards, and small birds. When it senses a prey is near, it snaps its \"tongue\" at the prey and grabs it using the thick gluey substance coating the \"tongue.\" Although it can only digest small animals, larger ones have been seen struggling to break free of its grasp."
 
 [node name="ArtifactPage1" type="Control" parent="." unique_id=701620406]
 visible = false
@@ -899,6 +935,7 @@ scale = Vector2(5.3645897, 5.3645897)
 texture = ExtResource("25_y1sv2")
 
 [node name="ArtifactPage5" type="Control" parent="." unique_id=318685284]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

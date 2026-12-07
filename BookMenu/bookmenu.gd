@@ -54,6 +54,8 @@ func show_page(page_index: int) -> void:
 	current_page = page_index
 	var page := pages[current_page]
 	page.show()
+	for label: RichTextLabel in page.find_children("*Text", "RichTextLabel"):
+		label.scroll_to_line(0) # start each page at the top
 
 	var image := page.get_node_or_null("ShowImage" + str(page_index + 1))
 	if image:

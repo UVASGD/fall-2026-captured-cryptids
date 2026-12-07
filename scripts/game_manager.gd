@@ -61,7 +61,16 @@ var _is_loading := false
 var _popup_open := false
 
 # Global Main Gameplay Values
-var walking_points: int = 0
+var walking_points: float = 0.0
+var walking_milestone: float = 0.0
+var artifact_milestone: float = 0.0
+var creature_milestone_step: float = 175.0
+var artifact_milestone_step: float = 250.0
+var active_creatures: Array = []
+var active_artifacts: Array = []
+var max_creatures: int = 6
+var max_artifacts: int = 2
+var cryptid_chance: float = 0.3
 
 # Global game settings (controlled by options menu)
 var _static_toggle := true
@@ -258,7 +267,12 @@ func reset_state() -> void:
 	camera_battery = 100
 	max_film = 24
 	film_remaining = max_film
-	walking_points = 0
+	walking_points = 0.0
+	walking_milestone = 0.0
+	artifact_milestone = 0.0
+	cryptid_chance = 0.3
+	active_creatures.clear()
+	active_artifacts.clear()
 	_ending_triggered = false
 	recorded_cryptids.clear()
 	recorded_creatures.clear()
@@ -359,10 +373,25 @@ func spawn_artifact(artifact_name: String, x: float, y: float) -> Artifact:
 	return artifact
 
 func despawn_creature() -> void:
-	pass
+	if active_creatures.is_empty():
+		return
+	var despawning_creature: Creature
+	despawning_creature = active_creatures.pop_front()
+	if is_instance_valid(despawning_creature):
+		despawning_creature.despawn()
+	
+	if despawning_creature.creature_name == "mothbush":
+		despawning_creature = active_creatures.pop_front()
+		if is_instance_valid(despawning_creature):
+			despawning_creature.despawn()
 
 func despawn_artifact() -> void:
-	pass
+	if active_artifacts.is_empty():
+		return
+	var despawning_artifact: Artifact
+	despawning_artifact = active_artifacts.pop_front()
+	if is_instance_valid(despawning_artifact):
+		despawning_artifact.despawn()
 
 func start_spawn() -> void:
 	# Placeholder spawns, in the future put these spawns into actual levels
@@ -390,30 +419,63 @@ func start_spawn() -> void:
 		spawn_artifact("Lighter", 10, -15) #
 		spawn_artifact("Map", -545, 15)
 	else:
-		var walking_milestone: int = 25
 		var chosen_creature: String
 		var chosen_artifact: String
+		var creature_node: Creature
+		var artifact_node: Artifact
 		var cryptid_randomizer: bool = false
-		var creature_spawner: Array = [
-			"deer",
-			"blackwalnut",
-			"owl",
-			"mothbush",
-			"flytrap"
-		]
-		var artifact_spawner: Array = [
-			"AudioRecorder",
-			"Polaroid",
-			"BearCan",
-			"Lighter",
-			"Map"
-		]
-		#while camera_battery > 0 && film_remaining > 0:
-		#	if walking_points >= walking_milestone:
-		#		chosen_creature = creature_spawner.pick_random()
-		#		if chosen_creature == "mothbush":
-		#			spawn_creature(chosen_creature, false, true, false, randi(-150.0, 150.0), 20.0)
-		#			spawn_creature("palemoth", )
-		#		else:
-		#			spawn_creature(chosen_creature, )
-		#		walking_milestone *= 2
+		var creature_spawner: Array = ["deer", "blackwalnut", "owl", "mothbush", "flytrap"]
+		var artifact_spawner: Array = ["AudioRecorder", "Polaroid", "BearCan", "Lighter", "Map"]
+		var last_creature_spawned: String
+		var x: float
+		var y: float
+		while camera_battery > 0 && film_remaining > 0:
+			var scene := get_tree().current_scene
+			if scene == null or scene.scene_file_path != "res://scenes/Forest.tscn":
+				break
+			if walking_points >= walking_milestone:
+				if active_creatures.size() < max_creatures:
+					chosen_creature = creature_spawner.pick_random()
+					while chosen_creature == last_creature_spawned:
+						chosen_creature = creature_spawner.pick_random()
+					cryptid_randomizer = randf() < cryptid_chance
+					if chosen_creature == "mothbush":
+						x = randf_range(-150.0, 150.0)
+						y = 20.0
+						creature_node = spawn_creature(chosen_creature, false, true, false, x, y)
+						active_creatures.append(creature_node)
+						creature_node = spawn_creature("palemoth", cryptid_randomizer, false, true, randf_range(x - 50, x + 50), randf_range(-5.0, 5.0))
+						active_creatures.append(creature_node)
+					else:
+						if chosen_creature == "deer":
+							x = randf_range(-740.0, -365.0)
+							y = 15.0
+						elif chosen_creature == "owl":
+							x = randf_range(-470.0, -5.0)
+							y = 25.0
+						elif chosen_creature == "blackwalnut":
+							x = randf_range(-635.0, 70.0)
+							y = -8.0
+						elif chosen_creature == "flytrap":
+							x = randf_range(-200.0, -110.0)
+							y = 30.0
+						creature_node = spawn_creature(chosen_creature, cryptid_randomizer, false, false, x, y)
+						active_creatures.append(creature_node)
+					last_creature_spawned = chosen_creature
+					walking_milestone += creature_milestone_step
+				else:
+					despawn_creature()
+				
+			elif walking_points >= artifact_milestone:
+				if active_artifacts.size() < max_artifacts:
+					if not artifact_spawner.is_empty():
+						chosen_artifact = artifact_spawner.pick_random()
+						artifact_spawner.erase(chosen_artifact)
+						artifact_node = spawn_artifact(chosen_artifact, randf_range(-635.0, 70.0), randf_range(15.0, 30.0))
+						active_artifacts.append(artifact_node)
+						artifact_milestone += artifact_milestone_step
+					else:
+						artifact_milestone += 500.0
+				else:
+					despawn_artifact()
+			await get_tree().create_timer(0.5).timeout

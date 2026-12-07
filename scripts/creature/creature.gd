@@ -114,9 +114,11 @@ func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam:
 		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)
+	var zoomed: bool = cam != null and cam.get("showing_closeup") == true
 	if closeup_only:
-		var shown: bool = cam != null and cam.get("showing_closeup") == true
-		visible = shown
+		visible = zoomed
+	elif not get_tree().get_nodes_in_group("closeup_creatures").is_empty():
+		visible = not zoomed # only the close-up's own creatures show inside it
 
 func _ready() -> void:
 	if Engine.is_editor_hint():

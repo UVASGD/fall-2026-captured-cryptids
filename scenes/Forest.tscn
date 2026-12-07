@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvsohssc1b114"]
 
 [ext_resource type="Script" uid="uid://dewhevkf646e0" path="res://scripts/forest.gd" id="1_e0x3u"]
-[ext_resource type="Texture2D" uid="uid://b7pi0qqtbp4j6" path="res://assets/art/creatures/background/4_87.png" id="3_cu2fu"]
+[ext_resource type="Texture2D" path="res://assets/art/creatures/background/mothbush_background.png" id="3_cu2fu"]
 [ext_resource type="PackedScene" uid="uid://dapvlr3gs0q5c" path="res://BookMenu/bookmenu.tscn" id="3_rcklr"]
 [ext_resource type="Texture2D" uid="uid://bqehkpcbbcnq2" path="res://shaders/rgba-noise-medium.png" id="3_u7iwk"]
 [ext_resource type="PackedScene" uid="uid://bb1ffoq5aofim" path="res://scenes/battery.tscn" id="4_6w704"]

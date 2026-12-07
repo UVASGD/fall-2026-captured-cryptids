@@ -19,6 +19,7 @@ var target := Vector2.ZERO
 var _closeup_state := CloseupState.IDLE
 ## True while the close-up backdrop is on screen (switches mid-fade).
 var showing_closeup := false
+var _backdrop: Sprite2D
 var _transition: Tween
 var _pre_closeup_position := Vector2.ZERO
 var _pre_closeup_target := Vector2.ZERO
@@ -111,11 +112,29 @@ func _apply_closeup_background() -> void:
 	showing_closeup = true
 	if main_background_node and closeup_background_texture:
 		main_background_node.texture = closeup_background_texture
+		_add_backdrop()
 
 func _restore_background() -> void:
 	showing_closeup = false
+	if _backdrop:
+		_backdrop.queue_free()
+		_backdrop = null
 	if main_background_node:
 		main_background_node.texture = _pre_closeup_texture
+
+## Fills the zoomed view with the close-up art: above the forest layers, below creatures.
+func _add_backdrop() -> void:
+	var layer := main_background_node.get_parent().get_parent()
+	var creatures := layer.get_node_or_null("CreatureRoot") if layer else null
+	if creatures == null:
+		return
+	_backdrop = Sprite2D.new()
+	_backdrop.texture = closeup_background_texture
+	_backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_backdrop.scale = get_viewport_rect().size / zoom / closeup_background_texture.get_size()
+	_backdrop.position = get_screen_center_position()
+	layer.add_child(_backdrop)
+	layer.move_child(_backdrop, creatures.get_index())
 
 func _finish_enter_closeup() -> void:
 	_closeup_state = CloseupState.ACTIVE

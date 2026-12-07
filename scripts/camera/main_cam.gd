@@ -45,8 +45,10 @@ func _process(delta: float) -> void:
 	var direction := Vector2.ZERO
 	if Input.is_action_pressed("pan_right"):
 		direction.x += 1.0
+		GameManager.walking_points += 0.5
 	if Input.is_action_pressed("pan_left"):
 		direction.x -= 1.0
+		GameManager.walking_points += 0.5
 	if Input.is_action_pressed("pan_down"):
 		direction.y += 1.0
 	if Input.is_action_pressed("pan_up"):

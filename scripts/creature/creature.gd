@@ -51,9 +51,10 @@ func _when_clicked() -> void:
 	if Engine.is_editor_hint(): return
 	
 	if !has_closeup_transition:
-		modulate = Color.RED if is_cryptid else Color.GREEN
 		if GameManager.sandbox_mode == false:
 			GameManager.use_film()   # only reached when a creature is in frame
+		else:
+			modulate = Color.RED if is_cryptid else Color.GREEN
 		record_capture()
 		is_captured = true
 		GameManager.cryptids_taken += 1
@@ -77,9 +78,11 @@ func _when_clicked() -> void:
 				current_state = State.ZOOMED_IN
 			
 		State.ZOOMED_IN:
-			modulate = Color.RED if is_cryptid else Color.GREEN
 			if GameManager.sandbox_mode == false:
 				GameManager.use_film()   # only reached when a creature is in frame
+				
+			else:
+				modulate = Color.RED if is_cryptid else Color.GREEN
 			record_capture()
 			is_captured = true
 			current_state = State.CAPTURED
@@ -117,11 +120,16 @@ func _process(_delta: float) -> void:
 		position.x = WorldWrap.nearest_x(base_x, cam.global_position.x)
 	var zoomed: bool = cam != null and cam.get("showing_closeup") == true
 	if bush_zoom:
-		visible = zoomed
+		var should_be_visible = zoomed
+		if visible != should_be_visible:
+			visible = should_be_visible
 	elif not get_tree().get_nodes_in_group("closeup_creatures").is_empty():
-		visible = not zoomed # only the close-up's own creatures show inside it
+		var should_be_visible = not zoomed # only the close-up's own creatures show inside it
+		if visible != should_be_visible:
+			visible = should_be_visible
 
 func _ready() -> void:
+	self.modulate = "ffffff00"
 	if Engine.is_editor_hint():
 		return
 	base_x = position.x
@@ -144,6 +152,16 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(randi_range(1,3), false).timeout
 	anim_loop()
+	if bush_zoom:
+		while is_inside_tree() and not visible:
+			var tree := get_tree()
+			if tree == null:
+				return
+			await tree.process_frame
+			
+	if not is_inside_tree():
+		return
+	
 	$SpawnFade.play("spawn_fade")
 
 func set_revealed(value: bool) -> void:
@@ -172,3 +190,9 @@ func anim_loop() -> void:
 		play(animation)
 		var wait = randi_range(wait_low, wait_high)
 		await get_tree().create_timer(wait, false).timeout
+
+func despawn() -> void:
+	var animation = $SpawnFade
+	animation.play("despawn_fade")
+	await animation.animation_finished
+	queue_free()

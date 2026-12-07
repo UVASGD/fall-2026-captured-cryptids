@@ -14,7 +14,10 @@ func _ready():
 	anim_sprite.visible = false;
 	GameManager.out_of_resources.connect(_on_out_of_resources)
 	loading_text()
-	await GameManager.start_spawn()
+	if GameManager.sandbox_mode:
+		await GameManager.start_spawn()
+	else:
+		GameManager.start_spawn()
 	var track: AudioStreamWAV = load("res://assets/audio/NormalSoundingCCLevel.wav")
 	audio_stream_player.stream = track
 	audio_stream_player.play()
@@ -47,6 +50,7 @@ func _process(delta: float) -> void:
 		if track.loop_mode == AudioStreamWAV.LOOP_DISABLED:
 			track.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		crossfade_music(track, 4.0, false)
+		GameManager.cryptid_chance = 0.6
 
 func crossfade_music(new_stream: AudioStream, duration: float, keep_position: bool):
 	var old_track := audio_stream_player

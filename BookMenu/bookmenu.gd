@@ -28,6 +28,8 @@ var pages: Array[Control] = []
 @onready var journal_background: Sprite2D = $JournalBackground
 @onready var table_of_contents: Control = $TableOfContents
 @onready var page_traversal: Control = $PageTraversal
+@onready var right_box: Sprite2D = $PageTraversal/GreyBackground2
+@onready var right_border: Sprite2D = $PageTraversal/WideJournalBorder
 @onready var previous_button: BaseButton = $PageTraversal/Before
 @onready var next_button: BaseButton = $PageTraversal/Next
 
@@ -56,6 +58,11 @@ func show_page(page_index: int) -> void:
 	var image := page.get_node_or_null("ShowImage" + str(page_index + 1))
 	if image:
 		image.visible = _is_page_unlocked(page_index)
+
+	# Artifact pages only use the left box.
+	var is_artifact := PAGE_ARTIFACTS.has(page_index)
+	right_box.visible = not is_artifact
+	right_border.visible = not is_artifact
 
 	table_of_contents.hide()
 	page_traversal.show()

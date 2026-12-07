@@ -77,9 +77,9 @@ texture = ExtResource("2_op5li")
 offset = Vector2(-29.81784, 22.087296)
 
 [node name="Artifacts Tab" type="TextureButton" parent="." unique_id=943178568]
-offset_left = 1591.0
+offset_left = 1599.0
 offset_top = 427.0
-offset_right = 1726.0
+offset_right = 1734.0
 offset_bottom = 531.0
 texture_normal = ExtResource("3_gnjm4")
 texture_pressed = ExtResource("3_gnjm4")
@@ -89,9 +89,9 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Animal Tab" type="TextureButton" parent="." unique_id=2143118204]
-offset_left = 1591.0
+offset_left = 1599.0
 offset_top = 322.0
-offset_right = 1726.0
+offset_right = 1734.0
 offset_bottom = 426.0
 texture_normal = ExtResource("4_1b1gy")
 texture_pressed = ExtResource("4_1b1gy")

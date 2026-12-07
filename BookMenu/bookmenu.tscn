@@ -508,7 +508,6 @@ theme_override_font_sizes/normal_font_size = 33
 text = "These strange mockeries appear to eat with many tongues and sharp teeth that emerge from their deceptively small mouths. Like regular deer, they don't seem to take any interest in engaging with humans, but their teeth do not belong to prey, and the mere sight of their long tongues is enough to wonder what they might be used to eat."
 
 [node name="AnimalPage2" type="Control" parent="." unique_id=1993627855]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -543,16 +542,16 @@ offset_bottom = 40.0
 
 [node name="OwlRegular" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=201067088]
 texture_filter = 1
-position = Vector2(-1386.5626, -685)
-scale = Vector2(6.556897, 6.5373926)
+position = Vector2(-1401.2454, -670.36096)
+scale = Vector2(5.945119, 5.927434)
 sprite_frames = ExtResource("21_owl")
 animation = &"normal"
 script = ExtResource("20_jcre")
 
 [node name="OwlCryptid" type="AnimatedSprite2D" parent="AnimalPage2/ShowImage2" unique_id=986861407]
 texture_filter = 1
-position = Vector2(-729.6028, -684.04047)
-scale = Vector2(6.556897, 6.5373926)
+position = Vector2(-744.7654, -668.923)
+scale = Vector2(5.9251213, 5.907496)
 sprite_frames = ExtResource("21_owl")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
@@ -649,6 +648,7 @@ theme_override_font_sizes/normal_font_size = 33
 text = "Most insects possess compound eyes which have poor image resolution and a large field of view; however, this moth has two single-aperture eyes on each wing. The sight of these eyes induces an uneasy feeling in the observer, and it's uncertain what they're used to see - potentially things that we cannot."
 
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625

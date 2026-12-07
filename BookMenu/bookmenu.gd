@@ -59,7 +59,11 @@ func show_page(page_index: int) -> void:
 
 	var image := page.get_node_or_null("ShowImage" + str(page_index + 1))
 	if image:
-		image.visible = _is_page_unlocked(page_index)
+		var unlocked := _is_page_unlocked(page_index)
+		image.visible = true
+		for child in image.get_children():
+			# Animal descriptions are readable before capture; pictures and artifact lore are not.
+			child.visible = unlocked or (PAGE_CREATURES.has(page_index) and child is RichTextLabel)
 
 	# Artifact pages only use the left box.
 	var is_artifact := PAGE_ARTIFACTS.has(page_index)

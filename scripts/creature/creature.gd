@@ -196,3 +196,8 @@ func despawn() -> void:
 	animation.play("despawn_fade")
 	await animation.animation_finished
 	queue_free()
+
+func mark_normal_shot() -> void:
+	if GameManager.sandbox_mode:
+		modulate = Color.GREEN
+		is_captured = true

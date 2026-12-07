@@ -607,22 +607,23 @@ theme_override_font_sizes/font_size = 56
 text = "Cryptid: Pale Moth"
 
 [node name="ShowImage3" type="Control" parent="AnimalPage3" unique_id=807125717]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="PalemothRegular" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=1958272218]
 texture_filter = 1
-position = Vector2(-1328.562, -674.9995)
-scale = Vector2(8.08002, 8.08002)
+position = Vector2(-1358.5625, -689)
+scale = Vector2(6.8799996, 6.8799996)
 sprite_frames = ExtResource("21_palemoth")
 animation = &"normal"
 script = ExtResource("20_jcre")
 
 [node name="PalemothCryptid" type="AnimatedSprite2D" parent="AnimalPage3/ShowImage3" unique_id=110141838]
 texture_filter = 1
-position = Vector2(-704.5619, -674.9995)
-scale = Vector2(8.08002, 8.08002)
+position = Vector2(-732.50244, -688.72345)
+scale = Vector2(6.8910623, 6.8910623)
 sprite_frames = ExtResource("21_palemoth")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
@@ -648,7 +649,6 @@ theme_override_font_sizes/normal_font_size = 33
 text = "Most insects possess compound eyes which have poor image resolution and a large field of view; however, this moth has two single-aperture eyes on each wing. The sight of these eyes induces an uneasy feeling in the observer, and it's uncertain what they're used to see - potentially things that we cannot."
 
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -677,23 +677,22 @@ theme_override_font_sizes/font_size = 56
 text = "Cryptid: Black Walnut"
 
 [node name="ShowImage4" type="Control" parent="AnimalPage4" unique_id=962297580]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="BlackwalnutRegular" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1653714368]
 texture_filter = 1
-position = Vector2(-1387.8855, -662.26666)
-scale = Vector2(2.7446918, 2.7446916)
+position = Vector2(-1392.7744, -682.2666)
+scale = Vector2(2.4483957, 2.4483955)
 sprite_frames = ExtResource("21_blackwalnut")
 animation = &"normal"
 script = ExtResource("20_jcre")
 
 [node name="BlackwalnutCryptid" type="AnimatedSprite2D" parent="AnimalPage4/ShowImage4" unique_id=1458526193]
 texture_filter = 1
-position = Vector2(-716.48987, -663.33234)
-scale = Vector2(2.760479, 2.7604787)
+position = Vector2(-721.0824, -683.3323)
+scale = Vector2(2.4641833, 2.464183)
 sprite_frames = ExtResource("21_blackwalnut")
 animation = &"cryptid"
 script = ExtResource("20_jcre")
@@ -817,7 +816,7 @@ rotation = -0.0917422
 scale = Vector2(5.0884256, 5.0884256)
 texture = ExtResource("22_l2uxq")
 
-[node name="LoreText" type="RichTextLabel" parent="ArtifactPage1/ShowImage6"]
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage1/ShowImage6" unique_id=1723715845]
 layout_mode = 0
 offset_left = 1064.0
 offset_top = 312.0
@@ -867,6 +866,7 @@ theme_override_font_sizes/normal_font_size = 33
 text = "This lighter looks like your average flip-top lighter. You dust it off and find that it's surprisingly pristine for a lighter you found on the ground. Flicking it open, you find it produces a pure-black flame. You stare into the abyss flickering before your eyes. You can't look away. It shouldn't be possible, but it's there right in front of you. You slowly reach your hand into the flame. You feel a sharp stinging pain on your palm and recoil. The fire is colder than anything you've ever felt. Tiny text etched near the bottom of the lighter reads PROPERTY OF U.S. GOVERNMENT."
 
 [node name="ArtifactPage3" type="Control" parent="." unique_id=235009771]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

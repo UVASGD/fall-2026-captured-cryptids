@@ -85,14 +85,14 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.button_index != MOUSE_BUTTON_LEFT or not GameManager.can_capture_with_camera():
 		return
-
+	
 	# Out of film: swallow the click so nothing is captured.
 	if not GameManager.can_take_photo():
 		get_viewport().set_input_as_handled()
 		return
 
 	var creature := _target_creature()
-	if creature and creature.has_closeup_transition and creature.current_state == Creature.State.ZOOMED_OUT and creature.is_cryptid == true:
+	if creature and creature.has_closeup_transition and creature.current_state == Creature.State.ZOOMED_OUT:
 		creature._when_clicked()
 		if creature.current_state == Creature.State.ZOOMED_IN:
 			Sfx.play(self, Sfx.GRASS, Sfx.GRASS_DB, 2.0)
@@ -104,6 +104,8 @@ func _input(event: InputEvent) -> void:
 		# No stray shots while zooming back out of a close-up.
 		if GameManager.is_camera_closeup_active() and Creature.leaving_closeup:
 			return
+		if creature != null:
+			creature.mark_normal_shot()
 		if not GameManager.sandbox_mode:
 			GameManager.use_film()
 		Sfx.play(self, Sfx.INCORRECT, Sfx.INCORRECT_DB)

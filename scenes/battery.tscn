@@ -15,6 +15,7 @@ offset_bottom = 5.0
 text = "100%"
 
 [node name="DepletionDebug" type="Label" parent="." unique_id=1273025212]
+visible = false
 offset_left = -13.0
 offset_top = 6.0
 offset_right = 4.0

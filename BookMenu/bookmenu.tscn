@@ -648,6 +648,7 @@ theme_override_font_sizes/normal_font_size = 33
 text = "Most insects possess compound eyes which have poor image resolution and a large field of view; however, this moth has two single-aperture eyes on each wing. The sight of these eyes induces an uneasy feeling in the observer, and it's uncertain what they're used to see - potentially things that we cannot."
 
 [node name="AnimalPage4" type="Control" parent="." unique_id=1581305201]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 2042.5625
@@ -794,21 +795,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label5" type="Label" parent="ArtifactPage1" unique_id=591366932]
-layout_mode = 0
-offset_left = 1121.0
-offset_top = 797.0
-offset_right = 1574.0
-offset_bottom = 980.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
 [node name="Label6" type="Label" parent="ArtifactPage1" unique_id=1986134068]
 layout_mode = 0
-offset_left = 490.0
-offset_top = 308.0
-offset_right = 954.0
-offset_bottom = 426.0
+offset_left = 400.0
+offset_top = 328.0
+offset_right = 716.212
+offset_bottom = 385.259
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
 text = "*Insert Name*"
 
@@ -824,6 +817,16 @@ rotation = -0.0917422
 scale = Vector2(5.0884256, 5.0884256)
 texture = ExtResource("22_l2uxq")
 
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage1/ShowImage6"]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 312.0
+offset_right = 1584.0
+offset_bottom = 928.0
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "*Insert Lore*"
+
 [node name="ArtifactPage2" type="Control" parent="." unique_id=283130553]
 visible = false
 layout_mode = 3
@@ -831,23 +834,15 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label7" type="Label" parent="ArtifactPage2" unique_id=1415860279]
-layout_mode = 0
-offset_left = 1121.0
-offset_top = 797.0
-offset_right = 1574.0
-offset_bottom = 980.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
 [node name="Label8" type="Label" parent="ArtifactPage2" unique_id=18085018]
 layout_mode = 0
-offset_left = 490.0
-offset_top = 308.0
-offset_right = 954.0
-offset_bottom = 426.0
+offset_left = 400.0
+offset_top = 328.0
+offset_right = 716.212
+offset_bottom = 385.259
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Odd-Colored Lighter"
 
 [node name="ShowImage7" type="Control" parent="ArtifactPage2" unique_id=864346443]
 anchors_preset = 0
@@ -861,30 +856,31 @@ rotation = 0.39494532
 scale = Vector2(4.2586207, 4.2467985)
 texture = ExtResource("23_bspq4")
 
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage2/ShowImage7" unique_id=382215470]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 312.0
+offset_right = 1584.0
+offset_bottom = 928.0
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "This lighter looks like your average flip-top lighter. You dust it off and find that it's surprisingly pristine for a lighter you found on the ground. Flicking it open, you find it produces a pure-black flame. You stare into the abyss flickering before your eyes. You can't look away. It shouldn't be possible, but it's there right in front of you. You slowly reach your hand into the flame. You feel a sharp stinging pain on your palm and recoil. The fire is colder than anything you've ever felt. Tiny text etched near the bottom of the lighter reads PROPERTY OF U.S. GOVERNMENT."
+
 [node name="ArtifactPage3" type="Control" parent="." unique_id=235009771]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label9" type="Label" parent="ArtifactPage3" unique_id=1490702280]
-layout_mode = 0
-offset_left = 1121.0
-offset_top = 797.0
-offset_right = 1574.0
-offset_bottom = 980.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
 [node name="Label10" type="Label" parent="ArtifactPage3" unique_id=1858340720]
 layout_mode = 0
-offset_left = 490.0
-offset_top = 308.0
-offset_right = 954.0
-offset_bottom = 426.0
+offset_left = 400.0
+offset_top = 328.0
+offset_right = 716.212
+offset_bottom = 385.259
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Opened Food"
 
 [node name="ShowImage8" type="Control" parent="ArtifactPage3" unique_id=522952645]
 anchors_preset = 0
@@ -897,6 +893,19 @@ position = Vector2(648, 568)
 scale = Vector2(6, 6)
 texture = ExtResource("24_nw5fv")
 
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage3/ShowImage8" unique_id=181849896]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 312.0
+offset_right = 1584.0
+offset_bottom = 928.0
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "You've heard the tagline a thousand times; you couldn't forget it if you wanted to.
+BearShield Bear-Proof Storage Container is Certified Bear Resistant to keep your food safe and the bears safer!
+ADA Compliant - Certified Bear Resistant by the IGBC
+They were always too outside of your price range, but you've never heard of a bear getting into one. Certainly something's gotten into this one and by the gashes around the mouth of the container, you can assume it wasn't just a case of some negligent camper leaving it open. The food inside is torn to shreds, but the lid is in perfect condition - whatever took it off did so with precision and skill. There's one thing you are sure of: once an animal is fed, they'll come back for more."
+
 [node name="ArtifactPage4" type="Control" parent="." unique_id=1295994540]
 visible = false
 layout_mode = 3
@@ -904,23 +913,15 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label11" type="Label" parent="ArtifactPage4" unique_id=29713274]
-layout_mode = 0
-offset_left = 1121.0
-offset_top = 797.0
-offset_right = 1574.0
-offset_bottom = 980.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
 [node name="Label12" type="Label" parent="ArtifactPage4" unique_id=1754339557]
 layout_mode = 0
-offset_left = 490.0
-offset_top = 308.0
-offset_right = 954.0
-offset_bottom = 426.0
+offset_left = 400.0
+offset_top = 328.0
+offset_right = 716.212
+offset_bottom = 385.259
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Polaroid Image"
 
 [node name="ShowImage9" type="Control" parent="ArtifactPage4" unique_id=1062707986]
 anchors_preset = 0
@@ -934,6 +935,16 @@ rotation = -0.12006289
 scale = Vector2(5.3645897, 5.3645897)
 texture = ExtResource("25_y1sv2")
 
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage4/ShowImage9" unique_id=245752714]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 312.0
+offset_right = 1584.0
+offset_bottom = 928.0
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "It's a worn, dirty instant photo. The image is obscured by a layer of caked-on dirt and dark rust-colored stains. You tell yourself it's just clay, but you know it isn't. It's a photo of a man standing at the edge of the tree line. The face is hard to make out, but the jacket looks oddly familiar. You notice it's the same type of film your camera uses. It's you. You're the person in the photo. Who could have taken this? And when?"
+
 [node name="ArtifactPage5" type="Control" parent="." unique_id=318685284]
 visible = false
 layout_mode = 3
@@ -941,23 +952,15 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label13" type="Label" parent="ArtifactPage5" unique_id=1726843073]
-layout_mode = 0
-offset_left = 1121.0
-offset_top = 797.0
-offset_right = 1574.0
-offset_bottom = 980.0
-theme_override_font_sizes/font_size = 56
-text = "*Insert Lore*"
-
 [node name="Label14" type="Label" parent="ArtifactPage5" unique_id=1712751553]
 layout_mode = 0
-offset_left = 490.0
-offset_top = 308.0
-offset_right = 954.0
-offset_bottom = 426.0
+offset_left = 400.0
+offset_top = 328.0
+offset_right = 716.212
+offset_bottom = 385.259
+scale = Vector2(1.2222898, 1.1423154)
 theme_override_font_sizes/font_size = 56
-text = "*Insert Name*"
+text = "Water-Stained Map"
 
 [node name="ShowImage10" type="Control" parent="ArtifactPage5" unique_id=49553214]
 anchors_preset = 0
@@ -970,6 +973,16 @@ position = Vector2(656, 560)
 rotation = -0.20155029
 scale = Vector2(5.2411504, 5.2411504)
 texture = ExtResource("26_ekm86")
+
+[node name="LoreText" type="RichTextLabel" parent="ArtifactPage5/ShowImage10" unique_id=1635871829]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 312.0
+offset_right = 1584.0
+offset_bottom = 928.0
+theme = SubResource("Theme_desc")
+theme_override_font_sizes/normal_font_size = 33
+text = "It's a hand-drawn map of the area. It's in rough shape, but still plenty legible. You try to orient yourself to it, but the landmarks are all off. You're heading uphill on Bitterroot Trail; the map says the lake should be to your right, but you are certain it's on your left. You lift the post it notes to see the trails drawn underneath are completely different. These must be the scribblings of a madman. Then again, you've gotten turned around in these woods more times than you can count - is it possible the forest is trying to keep you in, or is it trying to keep something else from getting out?"
 
 [node name="NoInfo" type="Control" parent="." unique_id=1845211074]
 visible = false

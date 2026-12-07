@@ -50,20 +50,19 @@ func _update_collision():
 func _when_clicked() -> void:
 	if Engine.is_editor_hint(): return
 	
-	# 1. PATH FOR NORMAL CREATURES (Only highlight, do NOT touch the camera)
 	if !has_closeup_transition:
 		modulate = Color.RED if is_cryptid else Color.GREEN
 		if GameManager.sandbox_mode == false:
 			GameManager.use_film()   # only reached when a creature is in frame
 		record_capture()
 		is_captured = true
+		GameManager.cryptids_taken += 1
 		set_revealed(true)
 		if closeup_only:
 			leaving_closeup = true
 			_leave_closeup()
 		return # Stop here so the camera isn't affected
 
-	# 2. PATH FOR SPECIAL MOTHBUSH (Use the camera transition state machine)
 	if !camera:
 		camera = get_viewport().get_camera_2d()
 	if !camera: return
@@ -84,6 +83,7 @@ func _when_clicked() -> void:
 			record_capture()
 			is_captured = true
 			current_state = State.CAPTURED
+			GameManager.cryptids_taken += 1
 			
 			_leave_closeup()
 

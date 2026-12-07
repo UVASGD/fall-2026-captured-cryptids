@@ -23,6 +23,5 @@ func _on_film_changed(remaining: int, max_film: int) -> void:
 
 func take_shot() -> void:
 	if not GameManager.can_take_photo():
-		return # play a "no film" sound here
+		return 
 	GameManager.use_film()
-	# your existing capture / flash / sound code goes here

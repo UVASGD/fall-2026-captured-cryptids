@@ -360,6 +360,7 @@ func start_spawn() -> void:
 	# Spawn Creature parameters: Creature Name, Cryptid?, Zoom in?, x, y
 	_is_loading = true
 	await get_tree().process_frame
+
 	if sandbox_mode:
 		spawn_creature("deer", false, false, -740.0, 15.0)
 		spawn_creature("blackwalnut", false, false, -635.0, -8.0)
